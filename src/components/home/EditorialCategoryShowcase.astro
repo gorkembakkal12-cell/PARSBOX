@@ -1,0 +1,162 @@
+---
+const categories = [
+	{ id: 'bileklik', label: 'BİLEKLİK', alt: 'Bilekte sergilenen zarif bileklik fotoğrafı eklenecek' },
+	{ id: 'kolye', label: 'KOLYE', alt: 'Boyunda sergilenen kolye fotoğrafı eklenecek' },
+	{ id: 'kupe', label: 'KÜPE', alt: 'Kulakta sergilenen küpe fotoğrafı eklenecek' },
+	{ id: 'yuzuk', label: 'YÜZÜK', alt: 'Elde veya yakın çekimde sergilenen yüzük fotoğrafı eklenecek' },
+] as const;
+---
+
+<section class="editorial-category-section" aria-labelledby="editorial-category-title">
+	<div class="editorial-category-heading">
+		<div>
+			<h2 id="editorial-category-title">KATEGORİLER</h2>
+			<p>Kendi kombinini kur</p>
+		</div>
+		<a href="/urunler/" class="editorial-category-all">TÜMÜNÜ GÖR <span aria-hidden="true">→</span></a>
+	</div>
+
+	<div class="editorial-category-grid">
+		{categories.map((category) => (
+			<a class={`editorial-category-tile editorial-category-${category.id}`} href={`/urunler/#kategori-${category.id}`} aria-label={`${category.label} kutularını keşfedin`}>
+				<div class="editorial-category-placeholder" role="img" aria-label={category.alt}>
+					<span>GERÇEK PARSBOX FOTOĞRAFI EKLENECEK</span>
+				</div>
+				<div class="editorial-category-caption">
+					<h3>{category.label}</h3>
+					<span>KEŞFET <span aria-hidden="true">→</span></span>
+				</div>
+			</a>
+		))}
+	</div>
+</section>
+
+<style>
+	.editorial-category-section {
+		padding: clamp(3.75rem, 7vw, 6.5rem) clamp(1.25rem, 3.2vw, 3.75rem) clamp(4rem, 7vw, 6.75rem);
+		background: var(--color-paper, #fff);
+		color: var(--color-ink, #242424);
+	}
+	.editorial-category-heading {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 2rem;
+		margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+	}
+	.editorial-category-heading h2 {
+		margin: 0;
+		font: 400 clamp(2.6rem, 5vw, 4.6rem)/.98 var(--font-display);
+		letter-spacing: -.035em;
+	}
+	.editorial-category-heading p {
+		margin: .65rem 0 0;
+		font: italic 400 clamp(1.05rem, 1.6vw, 1.4rem)/1.3 var(--font-display);
+		color: var(--color-muted, #625f58);
+	}
+	.editorial-category-all {
+		flex: 0 0 auto;
+		padding-bottom: .35rem;
+		border-bottom: 1px solid currentColor;
+		font-family: var(--font-sans);
+		font-size: .68rem;
+		font-weight: 600;
+		letter-spacing: .16em;
+		text-decoration: none;
+	}
+	.editorial-category-all span { margin-left: .45rem; font-size: .9rem; }
+	.editorial-category-grid {
+		display: grid;
+		grid-template-columns: 39fr 31fr 31fr;
+		grid-template-rows: repeat(2, minmax(0, 1fr));
+		gap: clamp(.75rem, 1.1vw, 1.25rem);
+		height: clamp(35rem, 42vw, 38.75rem);
+	}
+	.editorial-category-tile {
+		position: relative;
+		min-width: 0;
+		min-height: 0;
+		overflow: hidden;
+		background: #e9e5de;
+		color: #fff;
+		text-decoration: none;
+		isolation: isolate;
+	}
+	.editorial-category-bileklik { grid-column: 1; grid-row: 1 / 3; }
+	.editorial-category-kolye { grid-column: 2; grid-row: 1 / 3; }
+	.editorial-category-kupe { grid-column: 3; grid-row: 1; }
+	.editorial-category-yuzuk { grid-column: 3; grid-row: 2; }
+	.editorial-category-placeholder {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		padding: 1.25rem;
+		background: linear-gradient(145deg, #e9e5de, #d8d2c8);
+		transition: transform 600ms cubic-bezier(.2,.7,.2,1);
+	}
+	.editorial-category-kolye .editorial-category-placeholder { background: linear-gradient(145deg, #e4dfd7, #d2cbc0); }
+	.editorial-category-kupe .editorial-category-placeholder { background: linear-gradient(145deg, #ece8e1, #d9d3c9); }
+	.editorial-category-yuzuk .editorial-category-placeholder { background: linear-gradient(145deg, #e2ddd4, #d0c9bf); }
+	.editorial-category-placeholder::after {
+		position: absolute;
+		inset: 35% 0 0;
+		z-index: 0;
+		background: linear-gradient(180deg, transparent, rgb(0 0 0 / .46));
+		content: '';
+	}
+	.editorial-category-placeholder span {
+		position: relative;
+		z-index: 1;
+		color: #625f58;
+		font: 500 .62rem/1.7 var(--font-sans);
+		letter-spacing: .13em;
+		text-align: center;
+	}
+	.editorial-category-caption {
+		position: absolute;
+		z-index: 2;
+		right: clamp(1rem, 1.6vw, 1.75rem);
+		bottom: clamp(1rem, 1.6vw, 1.75rem);
+		left: clamp(1rem, 1.6vw, 1.75rem);
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: .75rem;
+	}
+	.editorial-category-caption h3 {
+		margin: 0;
+		font: 700 clamp(1.05rem, 1.9vw, 1.75rem)/1 var(--font-sans);
+		letter-spacing: .045em;
+	}
+	.editorial-category-caption > span {
+		flex: 0 0 auto;
+		padding-bottom: .3rem;
+		border-bottom: 1px solid rgb(255 255 255 / .8);
+		font: 600 .61rem/1.2 var(--font-sans);
+		letter-spacing: .14em;
+	}
+	.editorial-category-caption > span span { margin-left: .35rem; font-size: .8rem; }
+	.editorial-category-tile:hover .editorial-category-placeholder { transform: scale(1.025); }
+	.editorial-category-tile:focus-visible, .editorial-category-all:focus-visible { outline: 2px solid var(--color-ink, #242424); outline-offset: 4px; }
+	@media (max-width: 760px) {
+		.editorial-category-section { padding-top: 3.5rem; }
+		.editorial-category-heading { align-items: flex-start; flex-direction: column; gap: .8rem; }
+		.editorial-category-heading h2 { font-size: clamp(2.25rem, 10vw, 3.2rem); }
+		.editorial-category-all { font-size: .56rem; letter-spacing: .1em; }
+		.editorial-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); height: auto; aspect-ratio: 1 / 1.5; gap: .65rem; }
+		.editorial-category-bileklik, .editorial-category-kolye, .editorial-category-kupe, .editorial-category-yuzuk { grid-column: auto; grid-row: auto; }
+		.editorial-category-tile { min-height: 0; }
+		.editorial-category-caption { right: .75rem; bottom: .8rem; left: .75rem; align-items: flex-start; flex-direction: column; gap: .45rem; }
+		.editorial-category-caption h3 { font-size: clamp(.82rem, 3.8vw, 1.1rem); }
+		.editorial-category-caption > span { font-size: .52rem; }
+		.editorial-category-placeholder span { font-size: .48rem; }
+	}
+	@media (max-width: 360px) {
+		.editorial-category-heading { align-items: flex-start; flex-direction: column; }
+		.editorial-category-grid { aspect-ratio: 1 / 1.8; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.editorial-category-placeholder { transition: none; }
+	}
+</style>

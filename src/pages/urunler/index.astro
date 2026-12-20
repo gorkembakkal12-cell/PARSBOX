@@ -1,0 +1,296 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allProducts = (await getCollection('products')).filter((product) => product.data.published);
+const query = Astro.url.searchParams.get('q')?.trim() ?? '';
+const normalizedQuery = query.toLocaleLowerCase('tr-TR');
+const products = normalizedQuery
+	? allProducts.filter((product) => `${product.data.title} ${product.data.category} ${product.data.description}`.toLocaleLowerCase('tr-TR').includes(normalizedQuery))
+	: allProducts;
+
+// Ürün fotoğraflarını eklemek için ilgili görseli public/images/products/catalog/ klasörüne koyup
+// aşağıdaki image alanına örneğin "/images/products/catalog/yuzuk-kutulari.webp" yazın.
+const categories = [
+	{
+		id: 'yuzuk',
+		label: 'Yüzük Kutuları',
+		description: 'Tekli yüzük sunumları ve özel koleksiyonlar için markanıza uygun kutu çözümleri.',
+		image: '/images/products/catalog/yuzuk-kutulari.webp',
+	},
+	{
+		id: 'kupe',
+		label: 'Küpe Kutuları',
+		description: 'Küpe tasarımlarınızı tamamlayan, sade ve özenli sunum seçenekleri.',
+		image: '/images/products/catalog/kupe-kutulari.webp',
+	},
+	{
+		id: 'kolye',
+		label: 'Kolye Kutuları',
+		description: 'Kolye ve kolye ucu koleksiyonları için farklı form ve renk alternatifleri.',
+		image: '/images/products/catalog/kolye-kutulari.webp',
+	},
+	{
+		id: 'bileklik',
+		label: 'Bileklik Kutuları',
+		description: 'Bileklik ve bilezik sunumuna yönelik estetik, kullanışlı kutu tasarımları.',
+		image: '/images/products/catalog/bileklik-kutulari.webp',
+	},
+	{
+		id: 'set',
+		label: 'Set ve Çok Amaçlı Kutular',
+		description: 'Birden fazla takıyı bir arada sunmak isteyen markalar için bütünlüklü çözümler.',
+		image: '/images/products/catalog/set-cok-amacli-gecici.webp',
+	},
+];
+
+const matchingCategories = normalizedQuery
+	? categories.filter((category) => `${category.label} ${category.description}`.toLocaleLowerCase('tr-TR').includes(normalizedQuery))
+	: categories;
+const visibleCategories = normalizedQuery ? matchingCategories : categories;
+---
+
+<BaseLayout title="Takı Kutusu Koleksiyonu | PARSBOX" description="PARSBOX takı kutusu koleksiyonunu keşfedin. Markanıza özel renk, logo ve tasarım seçenekleriyle yüzük, küpe, kolye, bileklik ve set kutuları.">
+<section class="catalog-intro page-gutter" aria-labelledby="catalog-title">
+		<div class="catalog-intro-inner">
+			<p class="catalog-script">Konseptimiz</p>
+			<h1 id="catalog-title">ÖZGÜN TASARIM, ESNEK ÜRETİM</h1>
+			<p class="catalog-lead">PARSBOX ürün koleksiyonu; takı markaları ve kuyumcular için markaya özel tasarlanabilen, farklı renk ve kutu formlarında takı kutusu çözümlerini bir araya getirir.</p>
+			<p class="catalog-description">Takı kutusunu yalnızca ürünü taşıyan bir ambalaj olarak değil, markanızın müşteriye sunduğu deneyimin tamamlayıcı bir parçası olarak görüyoruz. 3D baskı teknolojisiyle şekillenen üretim yaklaşımımız; kutu formu, renk, logo uygulaması ve tasarım detaylarında esneklik sağlar. Geleneksel ambalaj üretiminde karşılaşılan yüksek minimum sipariş adetlerine alternatif olarak daha esnek miktarlarda üretim planlaması yapıyor; yüzük, küpe, kolye, bileklik ve set sunumları için ihtiyaçlarınıza uygun çözümler geliştiriyoruz. Her talebi ürünün formunu ve markanızın görsel kimliğini dikkate alarak değerlendiriyoruz.</p>
+		</div>
+	</section>
+
+	<section class="catalog-collection page-gutter" id="koleksiyon" aria-label="PARSBOX ürün aileleri">
+		<div class="catalog-card-grid">
+			{visibleCategories.map((category) => (
+				<article class="catalog-card" id={`kategori-${category.id}`}>
+					<a class="catalog-card-link" href={`/teklif-al/?category=${category.id}`} aria-label={`${category.label} için teklif iste`}>
+						<div class="catalog-card-image">
+							{category.image ? (
+								<img src={category.image} alt={`${category.label} ürün fotoğrafı`} loading="lazy" decoding="async" />
+							) : (
+								<div class="catalog-image-placeholder" aria-label={`${category.label} için ürün fotoğrafı alanı`}>
+									<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16.5 24 8l17 8.5v20L24 45 7 36.5v-20Z"/><path d="m7.5 16.5 16.5 8 16.5-8M24 25v19M15.5 12.2 32.5 21"/></svg>
+									<span>ÜRÜN FOTOĞRAFI</span>
+								</div>
+							)}
+						</div>
+						<div class="catalog-card-copy">
+							<h2>{category.label}</h2>
+							<p>{category.description}</p>
+							<span class="catalog-card-action">Koleksiyonu keşfedin <span aria-hidden="true">↗</span></span>
+						</div>
+					</a>
+				</article>
+			))}
+		</div>
+		{normalizedQuery && visibleCategories.length === 0 && products.length === 0 && (
+			<p class="catalog-empty-note">“{query}” aramasıyla eşleşen yayıma hazır ürün veya kategori bulunamadı.</p>
+		)}
+	</section>
+
+	{products.length > 0 && (
+		<section class="catalog-products page-gutter" aria-labelledby="catalog-products-title">
+			<div class="catalog-products-inner">
+				<div class="catalog-products-heading">
+					<p class="catalog-overline">ÜRÜN DETAYLARI</p>
+					<h2 id="catalog-products-title">{query ? 'Arama sonuçları' : 'Koleksiyondan detaylar'}</h2>
+				</div>
+				<div class="catalog-product-grid">
+					{products.map((product) => (
+						<a href={`/urunler/${product.id}/`} class="catalog-product-card">
+							<div class="catalog-product-image">
+								{product.data.images[0] && product.data.imageStatus === 'real' ? (
+									<img src={product.data.images[0]} alt={product.data.title} loading="lazy" decoding="async" />
+								) : <span>ÜRÜN FOTOĞRAFI</span>}
+							</div>
+							<p>{product.data.category.toLocaleUpperCase('tr-TR')}</p>
+							<h3>{product.data.title}</h3>
+							<span>Ürünü inceleyin ↗</span>
+						</a>
+					))}
+				</div>
+			</div>
+		</section>
+	)}
+
+	<section class="catalog-contact page-gutter">
+		<div class="catalog-contact-inner">
+			<p>Markanıza özel bir kutu fikriniz mi var?</p>
+			<a href="/teklif-al/">Projenizi birlikte değerlendirelim <span aria-hidden="true">↗</span></a>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.catalog-intro {
+		padding-block: clamp(2.8rem, 4.2vw, 4.4rem) clamp(2.2rem, 3.4vw, 3.4rem);
+		background: #fff;
+		color: #24211e;
+	}
+	.catalog-intro-inner,
+	.catalog-card-grid,
+	.catalog-products-inner,
+	.catalog-contact-inner {
+		width: min(100%, 82.5rem);
+		margin-inline: auto;
+	}
+	.catalog-script {
+		margin: 0 0 -.15rem;
+		color: #5b3736;
+		font: 400 clamp(2.5rem, 3.6vw, 3.45rem)/.95 'Allura', 'Brush Script MT', cursive;
+		letter-spacing: .025em;
+	}
+	.catalog-intro h1 {
+		max-width: none;
+		margin: 0 0 clamp(1.6rem, 2.2vw, 2.2rem);
+		color: #171513;
+		font: 400 clamp(2.1rem, 2.85vw, 3.15rem)/1.12 'Cormorant Garamond', Georgia, serif;
+		letter-spacing: .005em;
+		text-transform: uppercase;
+	}
+	.catalog-lead {
+		max-width: 80rem;
+		margin: 0 0 1.35rem;
+		color: #292724;
+		font: 300 clamp(1.08rem, 1.2vw, 1.32rem)/1.55 'Manrope', var(--font-sans);
+		letter-spacing: -.012em;
+	}
+	.catalog-description {
+		max-width: 81rem;
+		margin: 0;
+		color: #817b74;
+		font: 300 clamp(.98rem, 1.04vw, 1.2rem)/1.62 'Manrope', var(--font-sans);
+		letter-spacing: -.008em;
+	}
+	.catalog-collection {
+		padding-block: clamp(1rem, 2vw, 1.75rem) clamp(4rem, 6.5vw, 6.5rem);
+		background: #fff;
+	}
+	.catalog-card-grid {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		column-gap: clamp(1.35rem, 3.8vw, 3.75rem);
+		row-gap: clamp(2.7rem, 4.2vw, 4rem);
+	}
+	.catalog-card {
+		grid-column: span 2;
+		min-width: 0;
+	}
+	.catalog-card:nth-last-child(2) { grid-column: 2 / span 2; }
+	.catalog-card:last-child { grid-column: 4 / span 2; }
+	.catalog-card-link { display: block; height: 100%; }
+	.catalog-card-image {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 1.02 / 1;
+		overflow: hidden;
+		background: #eee9e2;
+	}
+	.catalog-card-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+		transition: transform 650ms cubic-bezier(.2,.7,.2,1);
+	}
+	.catalog-card-link:hover .catalog-card-image img { transform: scale(1.025); }
+	.catalog-image-placeholder {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: .8rem;
+		background: linear-gradient(145deg, #f0ece6 0%, #e8e1d8 100%);
+		color: #8c8176;
+	}
+	.catalog-image-placeholder svg {
+		width: 2.4rem;
+		height: 2.4rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		opacity: .7;
+	}
+	.catalog-image-placeholder span {
+		font: 500 .55rem/1.2 'Manrope', var(--font-sans);
+		letter-spacing: .16em;
+	}
+	.catalog-card-copy { padding-top: .85rem; }
+	.catalog-card-copy h2 {
+		margin: 0 0 .45rem;
+		color: #302a25;
+		font: 400 clamp(1.15rem, 1.38vw, 1.45rem)/1.3 'Cormorant Garamond', var(--font-display);
+		letter-spacing: 0;
+	}
+	.catalog-card-copy p {
+		margin: 0 0 .8rem;
+		color: #827b73;
+		font: 300 clamp(.9rem, .98vw, 1.14rem)/1.72 'Manrope', var(--font-sans);
+	}
+	.catalog-card-action {
+		display: inline-flex;
+		align-items: center;
+		gap: .65rem;
+		padding-bottom: .23rem;
+		border-bottom: 1px solid rgba(82, 58, 43, .3);
+		color: #4a3329;
+		font: 500 .68rem/1.4 'Manrope', var(--font-sans);
+		letter-spacing: .015em;
+	}
+	.catalog-card-action span { color: #a2825d; transition: transform 180ms ease; }
+	.catalog-card-link:hover .catalog-card-action span { transform: translate(2px, -2px); }
+	.catalog-empty-note { grid-column: 1 / -1; color: #817b74; font: 300 .95rem/1.6 'Manrope', var(--font-sans); }
+	.catalog-products {
+		padding-block: clamp(3.5rem, 6vw, 6rem);
+		background: #f6f2ec;
+	}
+	.catalog-products-inner { width: min(100%, 82.5rem); margin-inline: auto; }
+	.catalog-products-heading { margin-bottom: 1.8rem; }
+	.catalog-overline { margin: 0 0 .35rem; color: #877b6e; font: 600 .58rem/1.4 'Manrope', var(--font-sans); letter-spacing: .15em; }
+	.catalog-products-heading h2 { margin: 0; color: #302a25; font: 400 clamp(1.9rem, 3vw, 2.7rem)/1.15 'Cormorant Garamond', var(--font-display); }
+	.catalog-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+	.catalog-product-card { min-width: 0; }
+	.catalog-product-image { aspect-ratio: 1.02 / 1; overflow: hidden; display: grid; place-items: center; background: #e8e1d8; color: #80766c; }
+	.catalog-product-image img { width: 100%; height: 100%; object-fit: cover; }
+	.catalog-product-image > span { font: 500 .55rem 'Manrope', var(--font-sans); letter-spacing: .14em; }
+	.catalog-product-card > p { margin: .75rem 0 .2rem; color: #8a7f73; font: 600 .55rem/1.4 'Manrope', var(--font-sans); letter-spacing: .14em; }
+	.catalog-product-card h3 { margin: 0 0 .45rem; color: #302a25; font: 400 1.25rem/1.25 'Cormorant Garamond', var(--font-display); }
+	.catalog-product-card > span { color: #675447; font: 500 .67rem 'Manrope', var(--font-sans); }
+	.catalog-contact { padding-block: 1.7rem 2rem; background: #fff; }
+	.catalog-contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; border-top: 1px solid rgba(57,43,31,.16); padding-top: 1.3rem; }
+	.catalog-contact-inner p { margin: 0; color: #62584f; font: 300 .88rem 'Manrope', var(--font-sans); }
+	.catalog-contact-inner a { color: #493126; font: 500 .7rem 'Manrope', var(--font-sans); }
+	.catalog-contact-inner a span { margin-left: .4rem; color: #a2825d; }
+
+	@media (max-width: 900px) {
+		.catalog-intro { padding-top: 3.2rem; }
+		.catalog-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+		.catalog-card,
+		.catalog-card:nth-last-child(2) { grid-column: auto; }
+		.catalog-card:last-child { grid-column: 1 / -1; width: calc((100% - 1.5rem) / 2); justify-self: center; }
+	}
+	@media (max-width: 620px) {
+		.catalog-intro { padding-block: 2.7rem 1.6rem; }
+		.catalog-script { font-size: 2.65rem; }
+		.catalog-intro h1 { margin-bottom: 1.15rem; font-size: clamp(1.85rem, 8vw, 2.55rem); line-height: 1.08; }
+		.catalog-lead { margin-bottom: 1rem; font-size: .98rem; line-height: 1.6; }
+		.catalog-description { font-size: .86rem; line-height: 1.7; }
+		.catalog-collection { padding-block: 1.1rem 3.5rem; }
+		.catalog-card-grid { grid-template-columns: 1fr; row-gap: 2.2rem; }
+		.catalog-card,
+		.catalog-card:nth-last-child(2),
+		.catalog-card:last-child { grid-column: 1; width: 100%; }
+		.catalog-card-image { aspect-ratio: 1.12 / 1; }
+		.catalog-card-copy { padding-top: .7rem; }
+		.catalog-card-copy h2 { font-size: 1.35rem; }
+		.catalog-card-copy p { font-size: .9rem; line-height: 1.65; }
+		.catalog-products { padding-block: 3rem; }
+		.catalog-product-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+		.catalog-contact-inner { align-items: flex-start; flex-direction: column; gap: .65rem; }
+	}
+</style>

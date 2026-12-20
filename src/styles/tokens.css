@@ -1,0 +1,22 @@
+:root {
+	color-scheme: light;
+	--color-ink: #2b241e;
+	--color-paper: #f7f4ed;
+	--color-beige: #e9dfd1;
+	--color-sand: #d8c8b5;
+	--color-champagne: #ad8756;
+	--color-stone: #83796e;
+	--color-line: rgba(57, 43, 31, 0.18);
+	--font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+	--font-sans: "Manrope", "Avenir Next", Avenir, Arial, sans-serif;
+	--space-1: 0.5rem;
+	--space-2: 1rem;
+	--space-3: 1.5rem;
+	--space-4: 2rem;
+	--space-5: 3rem;
+	--space-6: 4.5rem;
+	--space-7: 7rem;
+	--page-gutter: clamp(1.25rem, 6.2vw, 6.5rem);
+	--content-width: 90rem;
+	--ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

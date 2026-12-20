@@ -1,0 +1,17 @@
+PARSBOX locally bundled web fonts
+
+These fonts are installed through Fontsource packages and bundled by Vite into the site's own build assets.
+No runtime request to fonts.googleapis.com or fonts.gstatic.com is required.
+
+- Manrope — Copyright The Manrope Project Authors — SIL Open Font License 1.1
+- DM Serif Display — Copyright Adobe Systems Incorporated and Google LLC — SIL Open Font License 1.1
+- Cormorant Garamond — Copyright The Cormorant Project Authors — SIL Open Font License 1.1
+- Allura — Copyright The Allura Project Authors — SIL Open Font License 1.1
+
+The corresponding package license files are retained in node_modules after pnpm install:
+- node_modules/@fontsource/manrope/LICENSE
+- node_modules/@fontsource/dm-serif-display/LICENSE
+- node_modules/@fontsource/cormorant-garamond/LICENSE
+- node_modules/@fontsource/allura/LICENSE
+
+Font files are provided for use under their respective SIL Open Font License 1.1 terms.

@@ -1,0 +1,119 @@
+---
+const galleryItems = [
+	{
+		image: '/images/products/color-collection/cikolata-kahvesi-taki-kutulari.webp',
+		alt: 'Çikolata kahvesi tonlarında PARSBOX takı kutuları',
+	},
+	{
+		image: '/images/products/color-collection/beyaz-altin-taki-duzeni.webp',
+		alt: 'Altın takılar için beyaz PARSBOX sunum kutusu',
+	},
+	{
+		image: '/images/products/color-collection/kirmizi-altin-taki-seti.webp',
+		alt: 'Altın takı setiyle kırmızı PARSBOX kutusu',
+	},
+	{
+		image: '/images/products/color-collection/lila-taki-kutularinda-altin-set.webp',
+		alt: 'Altın takı setiyle lila PARSBOX kutusu',
+	},
+];
+---
+
+<section class="editorial-gallery" aria-labelledby="editorial-gallery-title">
+	<div class="editorial-gallery-inner">
+		<div class="editorial-gallery-kicker" aria-label="Renk koleksiyonu">
+			<span class="kicker-rule" aria-hidden="true"></span>
+			<span class="kicker-diamond" aria-hidden="true">✦</span>
+			<span>RENK KOLEKSİYONU</span>
+			<span class="kicker-diamond" aria-hidden="true">✦</span>
+			<span class="kicker-rule" aria-hidden="true"></span>
+		</div>
+		<h2 id="editorial-gallery-title">Zarif Renk Seçenekleri</h2>
+		<p class="editorial-gallery-subtitle">Her stile uyum sağlayan, özenle seçilmiş renk paleti.</p>
+		<div class="editorial-gallery-grid">
+			{galleryItems.map((item) => (
+				<figure class="editorial-gallery-item">
+					<img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+				</figure>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.editorial-gallery {
+		padding: clamp(2rem, 2.1vw, 2.8rem) clamp(1.25rem, 4vw, 5.25rem) clamp(3rem, 4vw, 4rem);
+		background: linear-gradient(180deg, #fbf8f5 0%, #f8f1eb 100%);
+		color: #28231e;
+	}
+	.editorial-gallery-inner {
+		width: 100%;
+		margin-inline: auto;
+	}
+	.editorial-gallery-kicker {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: clamp(.65rem, 1vw, 1.1rem);
+		color: #28231e;
+		font: 500 clamp(.82rem, 1vw, 1.15rem)/1.2 var(--font-sans);
+		letter-spacing: .42em;
+		text-align: center;
+	}
+	.kicker-rule {
+		width: clamp(2.5rem, 10vw, 11rem);
+		height: 1px;
+		background: linear-gradient(90deg, transparent, #bba58f);
+	}
+	.kicker-rule:last-child { transform: scaleX(-1); }
+	.kicker-diamond { color: #604329; font-size: .62em; letter-spacing: 0; }
+	.editorial-gallery h2 {
+		margin: clamp(.75rem, 1.15vw, 1.3rem) 0 0;
+		font-family: var(--font-display);
+		font-size: clamp(2.7rem, 3.4vw, 4rem);
+		font-weight: 400;
+		line-height: 1.05;
+		letter-spacing: -.025em;
+		text-align: center;
+	}
+	.editorial-gallery-subtitle {
+		margin: .65rem 0 0;
+		color: #6f6b68;
+		font: 400 clamp(1rem, 1.3vw, 1.45rem)/1.4 var(--font-sans);
+		text-align: center;
+	}
+	.editorial-gallery-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: clamp(.85rem, 1.5vw, 2rem);
+		margin-top: clamp(3rem, 3.4vw, 4.5rem);
+	}
+	.editorial-gallery-item {
+		aspect-ratio: 4 / 3;
+		margin: 0;
+		background: #e9d5c7;
+		border-radius: clamp(1.25rem, 2vw, 2.2rem);
+		box-shadow: 0 8px 22px rgb(78 54 38 / 13%);
+		overflow: hidden;
+	}
+	.editorial-gallery-item img {
+		width: 100%;
+		height: 100%;
+		display: block;
+		object-fit: cover;
+	}
+	@media (max-width: 760px) {
+		.editorial-gallery { padding: 2.5rem 1.25rem 3rem; }
+		.editorial-gallery-kicker { gap: .45rem; font-size: .7rem; letter-spacing: .25em; }
+		.kicker-rule { width: clamp(1rem, 7vw, 2.5rem); }
+		.editorial-gallery h2 {
+			margin-top: .75rem;
+			font-size: clamp(2rem, 8vw, 3rem);
+		}
+		.editorial-gallery-subtitle { margin-top: .5rem; font-size: .95rem; }
+		.editorial-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 2.2rem; }
+	}
+	@media (max-width: 390px) {
+		.editorial-gallery-grid { gap: .7rem; }
+	}
+</style>

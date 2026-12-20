@@ -1,0 +1,168 @@
+---
+const galleryColumns = [
+	[
+		{
+			image: '/images/products/customizer/source-clean.webp',
+			alt: 'AYLİN baskılı özel tasarım PARSBOX takı kutusu',
+			caption: 'Markanıza Özel Tasarım',
+		},
+		{
+			image: '/images/products/color-collection/beyaz-altin-taki-duzeni.webp',
+			alt: 'Beyaz PARSBOX kutusunda altın takı düzeni',
+			caption: 'Beyaz Takı Kutusu',
+		},
+	],
+	[
+		{
+			image: '/images/products/color-collection/cikolata-kahvesi-taki-kutulari.webp',
+			alt: 'Çikolata kahvesi PARSBOX takı kutusu ve altın takı seti',
+			caption: 'Çikolata Kahvesi Kutu',
+		},
+		{
+			image: '/images/hero/aylin-kahverengi-kutu.webp',
+			alt: 'Açık ve kapalı AYLİN baskılı kahverengi PARSBOX kutusu',
+			caption: 'Kutu Tasarımı',
+		},
+	],
+	[
+		{
+			image: '/images/products/color-collection/kirmizi-altin-taki-seti.webp',
+			alt: 'Kırmızı PARSBOX kutuda altın takı seti',
+			caption: 'Kırmızı Takı Kutusu',
+		},
+		{
+			image: '/images/products/color-collection/lila-taki-kutularinda-altin-set.webp',
+			alt: 'Lila PARSBOX kutuda altın takı seti',
+			caption: 'Lila Set Kutusu',
+		},
+	],
+];
+
+const galleryItems = [
+	galleryColumns[0][0], galleryColumns[1][0], galleryColumns[2][0],
+	galleryColumns[0][1], galleryColumns[1][1], galleryColumns[2][1],
+];
+---
+
+<section class="box-collection" aria-labelledby="box-collection-title">
+	<div class="box-collection-inner">
+		<div class="box-collection-kicker">
+			<span aria-hidden="true">→</span>
+			<span>ÜRÜN KOLEKSİYONU</span>
+			<span aria-hidden="true">+</span>
+		</div>
+		<h2 id="box-collection-title">Kutu Koleksiyonumuz</h2>
+		<p class="box-collection-intro">Farklı renk ve tasarımlarla, her stile uyum sağlayan özel takı kutuları.</p>
+
+		<div class="box-collection-grid">
+			{galleryItems.map((item) => (
+				<a class="box-collection-card" href="/urunler/">
+					<img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+					<span class="box-collection-caption">
+						<span>{item.caption}</span>
+						<span class="box-collection-arrow" aria-hidden="true">→</span>
+					</span>
+				</a>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.box-collection {
+		padding: clamp(2rem, 2.3vw, 2.7rem) clamp(1.25rem, 5.3vw, 6rem) clamp(3rem, 4vw, 4rem);
+		background: linear-gradient(180deg, #fbf8f5 0%, #f8f0eb 100%);
+		color: #28231e;
+	}
+	.box-collection-inner { width: min(100%, 100rem); margin-inline: auto; }
+	.box-collection-kicker {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: clamp(.8rem, 1.7vw, 2rem);
+		color: #85817d;
+		font: 500 clamp(.78rem, .95vw, 1rem)/1.3 var(--font-sans);
+		letter-spacing: .48em;
+	}
+	.box-collection-kicker::before, .box-collection-kicker::after {
+		width: clamp(3rem, 8vw, 8.5rem);
+		height: 1px;
+		background: #d0c5ba;
+		content: '';
+	}
+	.box-collection-kicker > span:first-child,
+	.box-collection-kicker > span:last-child { color: #a58b72; font-size: .72em; letter-spacing: 0; }
+	.box-collection h2 {
+		margin: .6rem 0 0;
+		font: 400 clamp(2.5rem, 3.5vw, 3.5rem)/1.06 var(--font-display);
+		letter-spacing: -.02em;
+		text-align: center;
+	}
+	.box-collection-intro {
+		margin: .55rem 0 0;
+		color: #77716c;
+		font: 400 clamp(1rem, 1.2vw, 1.25rem)/1.5 var(--font-sans);
+		text-align: center;
+	}
+	.box-collection-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(.9rem, 1.15vw, 1.35rem);
+		margin-top: clamp(2rem, 2.3vw, 2.7rem);
+	}
+	.box-collection-card {
+		min-width: 0;
+		overflow: hidden;
+		border-radius: clamp(1.1rem, 1.6vw, 1.65rem);
+		background: linear-gradient(145deg, #fbf5f0 0%, #f2dfd3 100%);
+		box-shadow: 0 9px 20px rgb(89 57 36 / 10%);
+		transition: transform 260ms ease, box-shadow 260ms ease;
+	}
+	.box-collection-card:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 13px 25px rgb(89 57 36 / 15%);
+	}
+	.box-collection-card > img {
+		width: 100%;
+		aspect-ratio: 2 / 1;
+		display: block;
+		object-fit: cover;
+	}
+	.box-collection-caption {
+		min-height: clamp(3.5rem, 4vw, 4rem);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: .75rem;
+		padding: .65rem clamp(.8rem, 1.4vw, 1.5rem);
+		font: 400 clamp(1rem, 1.2vw, 1.25rem)/1.2 var(--font-display);
+	}
+	.box-collection-arrow {
+		width: 2.1rem;
+		aspect-ratio: 1;
+		flex: 0 0 auto;
+		display: grid;
+		place-items: center;
+		border: 1px solid rgb(70 57 47 / 60%);
+		border-radius: 50%;
+		font: 400 1rem/1 var(--font-sans);
+	}
+	@media (max-width: 760px) {
+		.box-collection { padding: 2.3rem 1.1rem 3rem; }
+		.box-collection-kicker { gap: .6rem; font-size: .68rem; letter-spacing: .28em; }
+		.box-collection-kicker::before, .box-collection-kicker::after { width: clamp(1.1rem, 7vw, 2.5rem); }
+		.box-collection h2 { font-size: clamp(2.15rem, 8vw, 3rem); }
+		.box-collection-intro { font-size: .95rem; }
+		.box-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1.7rem; }
+		.box-collection-card > img { aspect-ratio: 1.35 / 1; }
+		.box-collection-caption { min-height: 3.2rem; padding: .55rem .7rem; font-size: .95rem; }
+		.box-collection-arrow { width: 1.7rem; }
+	}
+	@media (max-width: 420px) {
+		.box-collection-grid { grid-template-columns: 1fr; }
+		.box-collection-card > img { aspect-ratio: 1.75 / 1; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.box-collection-card { transition: none; }
+	}
+</style>

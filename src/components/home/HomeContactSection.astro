@@ -1,0 +1,76 @@
+<section class="home-contact" id="iletisim" aria-labelledby="home-contact-title">
+	<div class="home-contact-inner">
+		<div class="contact-copy">
+			<p class="contact-kicker brand-kicker"><i aria-hidden="true"></i><span>PARSBOX<sup>®</sup></span><i aria-hidden="true"></i></p>
+			<h2 id="home-contact-title">Markanız İçin Birlikte Üretelim.</h2>
+			<p class="contact-intro">Takı koleksiyonunuza özel kutu çözümleri, üretim süreçleri ve kurumsal siparişleriniz için<br class="desktop-break" /> bize ulaşın. Size en uygun çözümü birlikte planlayalım.</p>
+		</div>
+
+		<div class="contact-form-panel">
+			<p class="contact-kicker form-kicker"><span>TEKLİF TALEP FORMU</span><i aria-hidden="true"></i></p>
+			<form class="home-quote-form" data-home-quote-form>
+				<div class="home-form-grid">
+					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M4.5 21v-2.2a7.5 7.5 0 0 1 15 0V21z"/></svg><span class="field-body"><span>Ad Soyad <em>*</em></span><input name="ad-soyad" autocomplete="name" required /></span></label>
+					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2m2 0h2M9 11h2m2 0h2M9 15h2m2 0h2M10 21v-3h4v3"/></svg><span class="field-body"><span>Firma Adı</span><input name="firma" autocomplete="organization" /></span></label>
+					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m4 7 8 6 8-6"/></svg><span class="field-body"><span>E-posta Adresi <em>*</em></span><input name="email" type="email" autocomplete="email" required /></span></label>
+					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 5c-1 1 0 4 3 8s6 6 8 7c1 .5 2 0 3-1l2-2-4-4-2 2c-2-1-3-2-4-4l2-2-5-6Z"/></svg><span class="field-body"><span>Telefon Numarası</span><input name="telefon" type="tel" autocomplete="tel" /></span></label>
+					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg><span class="field-body"><span>İlgilendiğiniz Kutu Türü <em>*</em></span><select name="kutu-turu" required><option value="" selected disabled></option><option>Yüzük kutusu</option><option>Küpe kutusu</option><option>Kolye kutusu</option><option>Bileklik kutusu</option><option>Takı seti kutusu</option><option>Diğer</option></select></span><span class="select-arrow" aria-hidden="true">⌄</span></label>
+					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg><span class="field-body"><span>Tahmini Sipariş Adedi</span><select name="siparis-adedi"><option value="" selected></option><option>1–50</option><option>51–250</option><option>251–1.000</option><option>1.000+</option></select></span><span class="select-arrow" aria-hidden="true">⌄</span></label>
+					<label class="form-field home-form-wide message-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4z"/></svg><span class="field-body"><span>Mesajınız</span><textarea name="mesaj" rows="3"></textarea></span></label>
+				</div>
+				<button type="submit">TEKLİF TALEBİ GÖNDER <span aria-hidden="true">⟶</span></button>
+				<p class="form-note" data-form-note>Form gönderimi henüz etkin değil. Doğrudan iletişim için info@parsbox.com adresini kullanabilirsiniz.</p>
+			</form>
+		</div>
+	</div>
+</section>
+
+<script>
+	const homeQuoteForm = document.querySelector<HTMLFormElement>('[data-home-quote-form]');
+	const formNote = document.querySelector<HTMLElement>('[data-form-note]');
+	homeQuoteForm?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		if (formNote) formNote.textContent = 'Form gönderim altyapısı henüz etkin değil. Bilgileriniz gönderilmedi; lütfen info@parsbox.com üzerinden iletişime geçin.';
+	});
+</script>
+
+<style>
+	.home-contact { overflow: hidden; padding: clamp(1.5rem, 2.1vw, 2rem) clamp(1.25rem, 6.2vw, 6.5rem) clamp(1.6rem, 2.3vw, 2rem); background: radial-gradient(ellipse at 50% 45%, #fffaf6 0%, #f6e9e0 58%, #ead5c8 100%); color: #351d16; }
+	.home-contact-inner { width: 100%; max-width: 80rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr); gap: 0; }
+	.contact-copy { min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+	.contact-kicker { display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem, 3.5vw, 3.75rem); margin: 0; color: #3a2018; font-size: clamp(.82rem, 1.1vw, 1.05rem); font-weight: 550; letter-spacing: .38em; line-height: 1.3; }
+	.contact-kicker i { width: clamp(3.5rem, 5.5vw, 6.2rem); height: 1px; background: #795744; }
+	.brand-kicker { margin-bottom: .6rem; }
+	.brand-kicker span { white-space: nowrap; font-family: var(--font-display); font-size: clamp(1.15rem, 1.65vw, 1.5rem); letter-spacing: .22em; }
+	.brand-kicker sup { font-family: var(--font-sans); font-size: .43em; letter-spacing: 0; vertical-align: top; }
+	.contact-copy h2 { margin: 0 0 .4rem; font: 400 clamp(2.1rem, 3.8vw, 3.7rem)/1.04 var(--font-display); letter-spacing: -.045em; }
+	.contact-intro { max-width: 56rem; margin: 0; color: #49352d; font: italic 400 clamp(.9rem, 1.15vw, 1.08rem)/1.35 var(--font-display); }
+	.contact-form-panel { min-width: 0; padding: clamp(1rem, 1.6vw, 1.4rem) 0 0; }
+	.form-kicker { justify-content: flex-start; gap: .8rem; margin-bottom: clamp(.6rem, 1vw, .85rem); font-family: var(--font-sans); }
+	.form-kicker i { width: clamp(3rem, 5.2vw, 5.8rem); background: #795744; }
+	.home-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(1rem, 1.8vw, 1.6rem); row-gap: .4rem; }
+	.form-field { position: relative; display: flex; align-items: center; gap: .7rem; min-width: 0; min-height: 2.75rem; padding: .35rem .65rem; border: 1px solid rgba(150,116,96,.42); border-radius: .72rem; background: rgba(255,250,246,.35); color: #281912; box-shadow: 0 2px 5px rgba(83,48,32,.035); cursor: text; }
+	.form-field > svg { flex: 0 0 1.25rem; width: 1.25rem; height: 1.25rem; fill: none; stroke: #48291e; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+	.field-body { display: flex; min-width: 0; flex: 1; flex-direction: row; align-items: center; gap: .4rem; color: #3b2921; font-size: clamp(.78rem, .9vw, .86rem); font-weight: 450; }
+	.field-body > span:first-child { flex: 0 0 auto; white-space: nowrap; }
+	.field-body em { color: #b52b20; font-style: normal; }
+	.field-body input,.field-body select,.field-body textarea { width: 100%; min-width: 0; padding: .1rem 0; border: 0; outline: 0; background: transparent; color: #321e17; font: 400 .9rem/1.3 var(--font-sans); }
+	.field-body input:focus,.field-body select:focus,.field-body textarea:focus { outline: 0; }
+	.field-body select { appearance: none; }
+	.select-arrow { position: absolute; right: .8rem; top: 50%; transform: translateY(-55%); font-size: 1.6rem; line-height: 1; pointer-events: none; }
+	.home-form-grid em { color: #b52b20; font-style: normal; }
+	.home-form-wide { grid-column: 1 / -1; }
+	.message-field { min-height: 3.8rem; align-items: flex-start; margin-top: .1rem; padding-top: .55rem; }
+	.message-field .field-body { align-items: flex-start; flex-direction: column; gap: .1rem; }
+	.message-field .field-body textarea { min-height: 1.7rem; resize: vertical; }
+	.upload-field { min-height: 3.55rem; align-items: center; margin-top: .05rem; border-style: dashed; cursor: pointer; }
+	.upload-field .field-body { align-items: flex-start; flex-direction: column; gap: .18rem; }
+	.upload-field .field-body > span:first-child { white-space: normal; }
+	.upload-field .field-body small { color: #76675f; font-size: .7rem; font-weight: 400; }
+	.upload-field input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+	.home-quote-form button { width: 100%; min-height: 2.9rem; display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .7rem; border: 1px solid rgba(230,204,177,.35); border-radius: .58rem; background: linear-gradient(100deg, #512e20, #321b13); color: #fffaf6; font: 600 .72rem/1 var(--font-sans); letter-spacing: .23em; cursor: pointer; }
+	.home-quote-form button span { font-size: 1.5rem; }
+	.home-quote-form .form-note { margin: .6rem 0 0; color: #756b65; font-size: .68rem; line-height: 1.4; text-align: center; }
+	@media (max-width: 720px) { .home-contact { padding: 2rem 1.25rem; } .contact-copy h2 { max-width: 15ch; font-size: clamp(2.3rem, 7vw, 3.5rem); } .contact-intro { max-width: 42rem; } .desktop-break { display: none; } .contact-form-panel { padding-top: 1.5rem; } .home-form-grid { column-gap: 1.2rem; } }
+	@media (max-width: 540px) { .home-contact { padding-inline: 1rem; } .contact-kicker { gap: 1rem; font-size: .68rem; letter-spacing: .25em; } .contact-kicker i { width: 2rem; } .brand-kicker { margin-bottom: 1rem; } .brand-kicker span { font-size: 1.25rem; } .contact-copy h2 { font-size: clamp(2.15rem, 10vw, 3.1rem); } .contact-intro { font-size: 1rem; } .form-kicker { margin-bottom: 1.2rem; } .home-form-grid { grid-template-columns: 1fr; row-gap: .15rem; } .home-form-wide { grid-column: auto; } .message-field,.upload-field { grid-column: auto; } .home-quote-form button { min-height: 3.6rem; font-size: .72rem; letter-spacing: .2em; } }
+</style>

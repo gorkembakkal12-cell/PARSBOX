@@ -1,0 +1,38 @@
+export const shopCategories = [
+	{
+		id: 'yuzuk',
+		label: 'Yüzük Kutuları',
+		description: 'Yüzük sunumuna özel, zarif ve özenli tasarımlar.',
+		linkLabel: 'Yüzük kutularını keşfedin',
+		image: null,
+		imageAlt: 'Yüzük kutuları için gerçek PARSBOX ürün fotoğrafı eklenecek',
+		href: '/urunler/#kategori-yuzuk',
+	},
+	{
+		id: 'kolye',
+		label: 'Kolye Kutuları',
+		description: 'Kolye ve değerli takılar için özel sunum kutuları.',
+		linkLabel: 'Kolye kutularını keşfedin',
+		image: null,
+		imageAlt: 'Kolye kutuları için gerçek PARSBOX ürün fotoğrafı eklenecek',
+		href: '/urunler/#kategori-kolye',
+	},
+	{
+		id: 'bileklik',
+		label: 'Bileklik Kutuları',
+		description: 'Bileklik sunumunu tamamlayan premium kutu tasarımları.',
+		linkLabel: 'Bileklik kutularını keşfedin',
+		image: null,
+		imageAlt: 'Bileklik kutuları için gerçek PARSBOX ürün fotoğrafı eklenecek',
+		href: '/urunler/#kategori-bileklik',
+	},
+	{
+		id: 'kupe',
+		label: 'Küpe Kutuları',
+		description: 'Küpe koleksiyonları için estetik sunum çözümleri.',
+		linkLabel: 'Küpe kutularını keşfedin',
+		image: null,
+		imageAlt: 'Küpe kutuları için gerçek PARSBOX ürün fotoğrafı eklenecek',
+		href: '/urunler/#kategori-kupe',
+	},
+] as const;

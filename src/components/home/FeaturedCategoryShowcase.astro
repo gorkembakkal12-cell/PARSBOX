@@ -1,0 +1,103 @@
+---
+const reasons = [
+	{
+		title: 'Düşük Adetli Üretim',
+		text: 'Yüksek minimum sipariş zorunluluğu olmadan, ihtiyacınıza uygun adetlerde üretim imkânı.',
+	},
+	{
+		title: 'Markanıza Özel Tasarım',
+		text: 'Firmanızın ismine, marka kimliğine ve beklentilerinize uygun özgün kutu tasarımları.',
+	},
+	{
+		title: 'Kişiye Özel Renk Seçenekleri',
+		text: 'Geniş renk alternatifleriyle markanızın tarzına uygun üretim çözümleri.',
+	},
+	{
+		title: 'Logo ve Marka Uygulaması',
+		text: 'Takı kutularınızda firmanızın logosuna ve kurumsal kimliğine yer verme imkânı.',
+	},
+	{
+		title: 'Esnek Üretim Teknolojisi',
+		text: '3D baskı teknolojisi sayesinde farklı tasarım, renk ve üretim taleplerine uyum sağlayan çözümler.',
+	},
+	{
+		title: 'Doğrudan Üreticiden Çözüm',
+		text: 'Tasarım ve üretim süreçlerini doğrudan yöneterek ihtiyaçlarınıza özel, esnek üretim yaklaşımı.',
+	},
+];
+---
+
+<section class="reasons-section" id="one-cikan-urunler" aria-labelledby="reasons-title">
+	<div class="reasons-content">
+		<h2 id="reasons-title">TAKI KUTULARINDA NEDEN PARSBOX'U TERCİH ETMELİSİNİZ?</h2>
+		<ul class="reasons-list">
+			{reasons.map((reason) => (
+				<li>
+					<strong>{reason.title}:</strong> {reason.text}
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.reasons-section {
+		background: var(--color-paper);
+		color: #66615e;
+		padding: clamp(1.25rem, 1.7vw, 2rem) clamp(1.25rem, 4.8vw, 3.75rem) clamp(3rem, 5vw, 4.5rem);
+	}
+	.reasons-content {
+		width: min(100%, 86rem);
+		margin-inline: auto;
+		padding-inline: 0;
+	}
+	.reasons-content h2 {
+		max-width: 68rem;
+		margin: 0 0 1.55rem;
+		font-family: var(--font-sans);
+		font-size: clamp(2rem, 2.45vw, 2.9rem);
+		font-weight: 400;
+		line-height: 1.15;
+		letter-spacing: .015em;
+		color: #393939;
+		text-transform: uppercase;
+	}
+	.reasons-list {
+		margin: 0;
+		padding-left: 1.25rem;
+		font-family: var(--font-sans);
+		font-size: clamp(1rem, 1.08vw, 1.25rem);
+		font-weight: 300;
+		line-height: 1.55;
+		color: #77736f;
+	}
+	.reasons-list li {
+		padding-left: .1rem;
+	}
+	.reasons-list li + li {
+		margin-top: .9rem;
+	}
+	.reasons-list li::marker {
+		color: #686563;
+		font-size: .78em;
+	}
+	.reasons-list strong {
+		font-weight: 500;
+		color: #000;
+	}
+	@media (max-width: 640px) {
+		.reasons-section { padding: 2.3rem 1.1rem 2.8rem; }
+		.reasons-content { padding-inline: 0; }
+		.reasons-content h2 {
+			margin-bottom: 1.5rem;
+			font-size: clamp(1.7rem, 7vw, 2.2rem);
+			line-height: 1.12;
+		}
+		.reasons-list {
+			padding-left: 1.1rem;
+			font-size: 1rem;
+			line-height: 1.55;
+		}
+		.reasons-list li + li { margin-top: 1rem; }
+	}
+</style>

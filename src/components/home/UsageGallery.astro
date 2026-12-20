@@ -1,0 +1,26 @@
+<section class="usage-section page-gutter" id="kullanim">
+	<div class="usage-inner">
+		<div class="usage-heading">
+			<div><p class="eyebrow">PARSBOX TOPLULUĞU</p><h2>Müşterilerimizden<br /><em>görünümler.</em></h2></div>
+			<p>Müşteri ve iş ortaklarının paylaşımına ait gerçek görseller, izinleri alındıktan sonra eklenecek.</p>
+		</div>
+		<div class="usage-gallery">
+			<div class="usage-photo usage-photo-wide" role="img" aria-label="İzinli PARSBOX müşteri fotoğrafı eklenecek"><span>İZİNLİ MÜŞTERİ FOTOĞRAFI EKLENECEK</span></div>
+			<div class="usage-photo usage-photo-narrow" role="img" aria-label="İş ortağı paylaşımı fotoğrafı eklenecek"><span>İŞ ORTAĞI GÖRSELİ EKLENECEK</span></div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.usage-section { padding-block: clamp(5rem, 9vw, 9rem); background: var(--color-beige); }
+	.usage-inner { max-width: var(--content-width); margin-inline: auto; }
+	.usage-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; }
+	.usage-heading h2 { margin: 0; font-family: var(--font-display); font-size: clamp(2.8rem, 4.7vw, 4.7rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.02; }
+	.usage-heading h2 em { color: #9b8563; }
+	.usage-heading > p { max-width: 20rem; margin: 0 0 0.3rem; color: #625f58; font-size: 0.84rem; }
+	.usage-gallery { display: grid; grid-template-columns: 1.35fr 0.65fr; align-items: end; gap: clamp(1rem, 2.5vw, 2.5rem); }
+	.usage-photo { min-height: clamp(17rem, 34vw, 32rem); display: grid; place-items: center; background: var(--color-sand); color: #62584f; text-align: center; }
+	.usage-photo span { padding: 0.6rem 0.75rem; border: 1px solid rgba(23,23,21,0.18); font-size: 0.56rem; letter-spacing: 0.1em; }
+	.usage-photo-narrow { min-height: clamp(14rem, 27vw, 25rem); background: #d0bda7; }
+	@media (max-width: 680px) { .usage-heading { display: block; } .usage-heading > p { margin-top: 1.25rem; } .usage-gallery { grid-template-columns: 1fr; } .usage-photo, .usage-photo-narrow { min-height: 65vw; } }
+</style>

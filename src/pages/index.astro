@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroShowcase from '../components/home/HeroShowcase.astro';
+import FeaturedCategoryShowcase from '../components/home/FeaturedCategoryShowcase.astro';
+import FeaturedProducts from '../components/home/FeaturedProducts.astro';
+import HomeContactSection from '../components/home/HomeContactSection.astro';
+import CategoryGrid from '../components/home/CategoryGrid.astro';
+import BraceletBoxesFeature from '../components/home/BraceletBoxesFeature.astro';
+import EditorialCollections from '../components/home/EditorialCollections.astro';
+---
+
+<BaseLayout>
+	<HeroShowcase />
+	<CategoryGrid />
+	<BraceletBoxesFeature />
+	<FeaturedCategoryShowcase />
+	<EditorialCollections />
+	<FeaturedProducts />
+	<HomeContactSection />
+</BaseLayout>

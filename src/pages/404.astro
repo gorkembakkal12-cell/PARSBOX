@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Sayfa Bulunamadı | PARSBOX"
+  description="Aradığınız sayfa bulunamadı. PARSBOX takı kutusu koleksiyonunu keşfedebilir veya ana sayfaya dönebilirsiniz."
+  noIndex={true}
+>
+  <section class="not-found page-gutter" aria-labelledby="not-found-title">
+    <div class="not-found-inner">
+      <p class="not-found-eyebrow">PARSBOX <span>·</span> 404</p>
+      <h1 id="not-found-title">Aradığınız sayfa<br /><em>burada değil.</em></h1>
+      <p class="not-found-copy">Bağlantı değişmiş veya aradığınız sayfa kaldırılmış olabilir. Dilerseniz koleksiyonumuza göz atarak devam edebilirsiniz.</p>
+      <div class="not-found-actions">
+        <a class="not-found-primary" href="/">Ana sayfaya dön <span aria-hidden="true">→</span></a>
+        <a class="not-found-secondary" href="/urunler/">Ürünleri keşfet</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: min(72vh, 52rem);
+    display: grid;
+    align-items: center;
+    padding-block: clamp(5rem, 10vw, 9rem);
+    background: linear-gradient(125deg, #f7f4ed 0%, #f0ebe2 58%, #e9dfd1 100%);
+  }
+  .not-found-inner { width: 100%; max-width: 78rem; margin-inline: auto; }
+  .not-found-eyebrow { margin: 0 0 1.4rem; color: #877765; font: 700 .65rem/1.5 var(--font-sans); letter-spacing: .18em; }
+  .not-found-eyebrow span { color: #ad8756; padding-inline: .35rem; }
+  .not-found h1 { max-width: 12ch; margin: 0 0 1.5rem; color: #2b241e; font: 400 clamp(3.6rem, 8vw, 7rem)/.94 var(--font-display); letter-spacing: -.045em; }
+  .not-found h1 em { color: #9b8563; font-weight: 400; }
+  .not-found-copy { max-width: 34rem; margin: 0; color: #625f58; font: 400 .95rem/1.85 var(--font-sans); }
+  .not-found-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.7rem; margin-top: 2.1rem; }
+  .not-found-primary { display: inline-flex; align-items: center; gap: 1.4rem; min-height: 3.2rem; padding: .8rem 1.15rem; background: #30221f; color: #f7f4ed; font: 600 .75rem/1.2 var(--font-sans); }
+  .not-found-primary span { color: #c2a77e; font-size: 1rem; }
+  .not-found-secondary { color: #49382d; font: 600 .75rem/1.2 var(--font-sans); border-bottom: 1px solid #ad8756; padding-bottom: .4rem; }
+  .not-found a:focus-visible { outline: 2px solid #ad8756; outline-offset: 4px; }
+  @media (max-width: 680px) { .not-found { min-height: 62vh; } .not-found h1 { font-size: clamp(3.25rem, 14vw, 5rem); } }
+</style>

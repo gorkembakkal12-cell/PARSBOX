@@ -1,0 +1,139 @@
+---
+const steps = [
+	{ number: '01', title: 'Ürün Seçimi', description: 'Model, ölçü ve renginizi belirleyin.', icon: 'box' },
+	{ number: '02', title: 'Sipariş Oluşturma', description: 'Adet ve özel taleplerinizi bizimle paylaşın.', icon: 'order' },
+	{ number: '03', title: 'Üretim', description: 'Siparişiniz, yüksek kalite standartlarında üretilir.', icon: 'layers' },
+	{ number: '04', title: 'Teslimat', description: 'Hazırlanan siparişiniz güvenle adresinize ulaştırılır.', icon: 'delivery' },
+];
+---
+
+<section class="order-process" id="yeni-gelenler" aria-labelledby="order-process-title">
+	<div class="order-process-inner">
+		<p class="order-process-wordmark" aria-label="PARSBOX">P A R S B O X<sup>®</sup></p>
+		<h2 id="order-process-title">Sipariş Sürecimiz</h2>
+		<p class="order-process-intro">Siparişiniz, seçimden teslimata kadar özenle yönetilir.</p>
+
+		<ol class="order-steps">
+			{steps.map((step) => (
+				<li class="order-step">
+					<div class="step-icon-wrap" aria-hidden="true">
+						<div class="step-icon-box">
+							{step.icon === 'box' && <svg viewBox="0 0 64 64" fill="none"><path d="m32 7 23 13v24L32 57 9 44V20L32 7Z"/><path d="m9 20 23 14 23-14M32 34v23"/></svg>}
+							{step.icon === 'order' && <svg viewBox="0 0 64 64" fill="none"><path d="M13 9h35a3 3 0 0 1 3 3v42H13a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Z"/><path d="M18 20h21M18 30h16M18 40h12"/><path d="m35 47 3-9 16-16 7 7-16 16-10 2Z"/><path d="m51 25 7 7"/></svg>}
+							{step.icon === 'layers' && <svg viewBox="0 0 64 64" fill="none"><path d="m32 7 23 13-23 13L9 20 32 7Z"/><path d="m9 31 23 13 23-13M9 42l23 13 23-13"/></svg>}
+							{step.icon === 'delivery' && <svg viewBox="0 0 64 64" fill="none"><path d="M6 18h34v30H6zM40 29h10l9 10v9H40V29Z"/><path d="M47 29v10h12M14 25h18M14 32h13"/><circle cx="18" cy="50" r="5"/><circle cx="49" cy="50" r="5"/><path d="M3 26h6M1 33h8"/></svg>}
+						</div>
+					</div>
+					<span class="step-number">{step.number}</span>
+					<h3>{step.title}</h3>
+					<p>{step.description}</p>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.order-process {
+		position: relative;
+		overflow: hidden;
+		padding: clamp(1.35rem, 1.6vw, 1.9rem) clamp(1.25rem, 5vw, 5.5rem) clamp(1.7rem, 2.6vw, 2.5rem);
+		background: radial-gradient(ellipse at 0% 0%, rgb(229 211 196 / 42%), transparent 22%), radial-gradient(ellipse at 100% 0%, rgb(229 211 196 / 34%), transparent 24%), radial-gradient(ellipse at 0% 100%, rgb(229 211 196 / 30%), transparent 18%), #fbf8f5;
+		color: #111;
+	}
+	.order-process-inner { position: relative; z-index: 1; width: min(100%, 112rem); margin-inline: auto; }
+	.order-process-wordmark {
+		margin: 0;
+		font: 600 clamp(1rem, 1.35vw, 1.4rem)/1.2 var(--font-sans);
+		letter-spacing: .34em;
+		text-align: center;
+	}
+	.order-process-wordmark sup { margin-left: .06em; font-size: .38em; vertical-align: super; letter-spacing: 0; }
+	.order-process h2 {
+		margin: clamp(.45rem, .7vw, .7rem) 0 0;
+		font: 400 clamp(2.1rem, 3vw, 3.2rem)/1.08 var(--font-sans);
+		letter-spacing: -.035em;
+		text-align: center;
+	}
+	.order-process-intro {
+		margin: .4rem 0 0;
+		color: #5e5a57;
+		font: 400 clamp(.95rem, 1.1vw, 1.35rem)/1.4 var(--font-sans);
+		text-align: center;
+	}
+	.order-steps {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: clamp(1.5rem, 2.2vw, 2.8rem) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.order-step { min-width: 0; text-align: center; }
+	.step-icon-wrap {
+		position: relative;
+		display: grid;
+		height: clamp(5rem, 5.6vw, 6.5rem);
+		place-items: center;
+	}
+	.step-icon-wrap::after {
+		position: absolute;
+		top: 50%;
+		left: calc(50% + clamp(2.6rem, 2.8vw, 3.25rem));
+		width: calc(100% - clamp(5.2rem, 5.6vw, 6.5rem));
+		height: 2px;
+		background: #d4c6b8;
+		content: '';
+		transform: translateY(-50%);
+	}
+	.order-step:last-child .step-icon-wrap::after { display: none; }
+	.step-icon-box {
+		position: relative;
+		z-index: 1;
+		width: clamp(5rem, 5.6vw, 6.5rem);
+		height: 100%;
+		display: grid;
+		place-items: center;
+		border-radius: clamp(1.25rem, 1.6vw, 1.75rem);
+		background: #f4ece5;
+		color: #302117;
+	}
+	.step-icon-box svg { width: 62%; height: 62%; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+	.step-number {
+		display: block;
+		margin-top: clamp(.65rem, .8vw, .85rem);
+		color: #b19d8b;
+		font: 600 clamp(1.1rem, 1.25vw, 1.4rem)/1.2 var(--font-sans);
+	}
+	.order-step h3 {
+		margin: .45rem 0 0;
+		font: 600 clamp(1.25rem, 1.65vw, 1.8rem)/1.2 var(--font-sans);
+		letter-spacing: -.025em;
+	}
+	.order-step p {
+		max-width: 22rem;
+		margin: .45rem auto 0;
+		color: #5e5a57;
+		font: 400 clamp(.9rem, 1.05vw, 1.2rem)/1.4 var(--font-sans);
+	}
+	@media (max-width: 760px) {
+		.order-process { padding-inline: 1.5rem; }
+		.order-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.8rem; }
+		.step-icon-wrap::after { width: calc(100% - 6.5rem); left: calc(50% + 3.25rem); }
+		.order-step:nth-child(2) .step-icon-wrap::after { display: none; }
+		.order-step h3 { font-size: 1.55rem; }
+		.order-step p { font-size: 1rem; }
+	}
+	@media (max-width: 520px) {
+		.order-process { padding: 2rem 1rem 2.7rem; }
+		.order-process-wordmark { font-size: 1.2rem; letter-spacing: .24em; }
+		.order-process h2 { margin-top: .65rem; font-size: clamp(1.85rem, 7vw, 2.3rem); }
+		.order-process-intro { max-width: 24rem; margin: .5rem auto 0; font-size: .95rem; }
+		.order-steps { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.8rem; }
+		.step-icon-wrap { height: 5.25rem; }
+		.step-icon-box { width: 5.25rem; border-radius: 1.3rem; }
+		.step-icon-wrap::after, .order-step:nth-child(2) .step-icon-wrap::after { display: none; }
+		.step-number { margin-top: .75rem; font-size: 1.2rem; }
+		.order-step h3 { margin-top: .35rem; font-size: 1.4rem; }
+		.order-step p { margin-top: .3rem; font-size: .92rem; }
+	}
+</style>

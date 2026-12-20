@@ -1,0 +1,148 @@
+---
+import { heroShowcase } from '../../data/hero-showcase';
+---
+
+<section class="hero-banner" data-showcase role="region" aria-roledescription="carousel" aria-label="PARSBOX ürün vitrini">
+	<h1 class="sr-only">PARSBOX – Markanıza Özel Takı Kutuları</h1>
+	<div class="hero-banner-stage" data-showcase-stage tabindex="0" aria-describedby="hero-slider-instructions">
+		{heroShowcase.map((banner, index) => (
+			<div
+				class:list={['hero-image-slide', { 'is-active': index === 0 }]}
+				data-showcase-slide
+				data-banner-title={banner.title}
+				data-banner-eyebrow={banner.eyebrow}
+				data-banner-description={banner.description}
+				data-banner-cta={banner.ctaLabel}
+				data-banner-href={banner.ctaHref}
+				aria-hidden={index !== 0}
+				aria-label={`${index + 1} / ${heroShowcase.length}: ${banner.title}`}
+			>
+				<img class="hero-full-image" src={banner.heroImage} alt={banner.heroImageAlt ?? ''} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} decoding="async" />
+			</div>
+		))}
+
+		<div class="hero-image-shade" aria-hidden="true"></div>
+		<button class="hero-arrow hero-arrow-previous" type="button" data-showcase-prev aria-label="Önceki ürün fotoğrafı"><span aria-hidden="true">‹</span></button>
+		<button class="hero-arrow hero-arrow-next" type="button" data-showcase-next aria-label="Sonraki ürün fotoğrafı"><span aria-hidden="true">›</span></button>
+
+		<p class="sr-only" id="hero-slider-instructions">Vitrin seçiliyken sol ve sağ ok tuşlarıyla görseller arasında geçiş yapın. Home ve End ilk ve son görsele gider.</p>
+		<p class="sr-only" data-showcase-live aria-live="polite" aria-atomic="true"></p>
+	</div>
+</section>
+
+<script>
+	const carousel = document.querySelector<HTMLElement>('[data-showcase]');
+
+	if (carousel) {
+		const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-showcase-slide]'));
+		const previousButton = carousel.querySelector<HTMLButtonElement>('[data-showcase-prev]');
+		const nextButton = carousel.querySelector<HTMLButtonElement>('[data-showcase-next]');
+		const toggleButton = carousel.querySelector<HTMLButtonElement>('[data-showcase-toggle]');
+		const toggleIcon = carousel.querySelector<HTMLElement>('[data-toggle-icon]');
+		const toggleLabel = carousel.querySelector<HTMLElement>('[data-toggle-label]');
+		const bannerTitle = carousel.querySelector<HTMLElement>('[data-showcase-title]');
+		const bannerEyebrow = carousel.querySelector<HTMLElement>('[data-showcase-eyebrow]');
+		const bannerDescription = carousel.querySelector<HTMLElement>('[data-showcase-description]');
+		const bannerCta = carousel.querySelector<HTMLAnchorElement>('[data-showcase-cta]');
+		const bannerCount = carousel.querySelector<HTMLElement>('[data-showcase-count]');
+		const liveRegion = carousel.querySelector<HTMLElement>('[data-showcase-live]');
+		const stage = carousel.querySelector<HTMLElement>('[data-showcase-stage]');
+		const copy = carousel.querySelector<HTMLElement>('[data-banner-copy]');
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		let activeIndex = 0;
+		let timer: number | undefined;
+		let isPlaying = !reducedMotion.matches;
+
+		const clearTimer = () => { if (timer !== undefined) window.clearInterval(timer); timer = undefined; };
+		const updateToggle = () => {
+			if (!toggleButton || !toggleIcon || !toggleLabel) return;
+			if (reducedMotion.matches) {
+				toggleButton.disabled = true;
+				toggleButton.setAttribute('aria-pressed', 'false');
+				toggleButton.setAttribute('aria-label', 'Hareket azaltma tercihinde otomatik geçiş kapalı');
+				toggleIcon.textContent = 'Ⅱ';
+				toggleLabel.textContent = 'Hareket azaltma tercihinde otomatik geçiş kapalı';
+				return;
+			}
+			toggleButton.disabled = false;
+			toggleButton.setAttribute('aria-pressed', String(isPlaying));
+			const label = isPlaying ? 'Otomatik geçişi duraklat' : 'Otomatik geçişi başlat';
+			toggleButton.setAttribute('aria-label', label);
+			toggleIcon.textContent = isPlaying ? 'Ⅱ' : '▶';
+			toggleLabel.textContent = label;
+		};
+		const syncTimer = () => {
+			clearTimer();
+			updateToggle();
+			if (!isPlaying || reducedMotion.matches || document.hidden) return;
+			timer = window.setInterval(() => showBanner(activeIndex + 1, false), 6000);
+		};
+		const showBanner = (requestedIndex: number, announce: boolean) => {
+			activeIndex = (requestedIndex + slides.length) % slides.length;
+			const currentSlide = slides[activeIndex];
+			const title = currentSlide.dataset.bannerTitle ?? '';
+			slides.forEach((slide, index) => {
+				const selected = index === activeIndex;
+				slide.classList.toggle('is-active', selected);
+				slide.setAttribute('aria-hidden', String(!selected));
+			});
+			if (copy) {
+				copy.classList.remove('is-changing');
+				void copy.offsetWidth;
+				copy.classList.add('is-changing');
+				window.setTimeout(() => copy.classList.remove('is-changing'), 480);
+			}
+			if (bannerEyebrow) bannerEyebrow.textContent = currentSlide.dataset.bannerEyebrow ?? '';
+			if (bannerTitle) bannerTitle.textContent = title;
+			if (bannerDescription) bannerDescription.textContent = currentSlide.dataset.bannerDescription ?? '';
+			if (bannerCta) {
+				bannerCta.href = currentSlide.dataset.bannerHref ?? '/urunler/';
+				const label = bannerCta.querySelector('span');
+				if (label) label.textContent = currentSlide.dataset.bannerCta ?? 'Koleksiyonu keşfedin';
+			}
+			if (bannerCount) bannerCount.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+			if (announce && liveRegion) liveRegion.textContent = `Gösterilen PARSBOX görseli: ${title}`;
+			syncTimer();
+		};
+
+		previousButton?.addEventListener('click', () => showBanner(activeIndex - 1, true));
+		nextButton?.addEventListener('click', () => showBanner(activeIndex + 1, true));
+		toggleButton?.addEventListener('click', () => { if (!reducedMotion.matches) { isPlaying = !isPlaying; syncTimer(); } });
+		stage?.addEventListener('keydown', (event: KeyboardEvent) => {
+			if (event.altKey || event.ctrlKey || event.metaKey) return;
+			if (event.key === 'ArrowLeft') { event.preventDefault(); showBanner(activeIndex - 1, true); }
+			else if (event.key === 'ArrowRight') { event.preventDefault(); showBanner(activeIndex + 1, true); }
+			else if (event.key === 'Home') { event.preventDefault(); showBanner(0, true); }
+			else if (event.key === 'End') { event.preventDefault(); showBanner(slides.length - 1, true); }
+		});
+		document.addEventListener('visibilitychange', syncTimer);
+		reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) isPlaying = false; syncTimer(); });
+		window.addEventListener('pagehide', clearTimer, { once: true });
+		syncTimer();
+	}
+</script>
+
+<style>
+	.hero-banner { position: relative; width: 100%; height: clamp(24rem, 32.7vw, 39rem); min-height: 24rem; overflow: hidden; isolation: isolate; background: #201916; color: #fff; }
+	.hero-banner-stage, .hero-image-slide, .hero-image-shade { position: absolute; inset: 0; }
+	.hero-banner-stage { outline: none; }
+	.hero-banner-stage:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+	.hero-image-slide { visibility: hidden; opacity: 0; transition: opacity 1100ms ease-in-out, visibility 0s linear 1100ms; }
+	.hero-image-slide.is-active { visibility: visible; opacity: 1; transition-delay: 0s; }
+	.hero-full-image { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 48%; }
+	.hero-image-shade { z-index: 1; background: rgba(30,19,15,.12); pointer-events: none; }
+	.hero-arrow { position: absolute; z-index: 3; top: 50%; width: 3.25rem; height: 3.5rem; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #fff; font: 300 3rem/1 Arial, sans-serif; cursor: pointer; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+	.hero-banner:hover .hero-arrow, .hero-banner:focus-within .hero-arrow { opacity: 1; pointer-events: auto; }
+	.hero-arrow:hover { opacity: .68; }
+	.hero-arrow:focus-visible, .hero-slider-dot:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+	.hero-arrow-previous { left: clamp(1rem,4vw,4.5rem); }
+	.hero-arrow-next { right: clamp(1rem,4vw,4.5rem); }
+	.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+	@media (max-width: 680px) {
+		.hero-banner { height: clamp(14rem, 65vw, 24rem); min-height: 14rem; }
+		.hero-arrow { width: 2rem; height: 2.5rem; font-size: 2.5rem; }
+		.hero-arrow-previous { left: .15rem; }
+		.hero-arrow-next { right: .15rem; }
+	}
+	@media (prefers-reduced-motion: reduce) { .hero-image-slide, .hero-image-slide.is-active, .hero-arrow { transition: none; } }
+</style>

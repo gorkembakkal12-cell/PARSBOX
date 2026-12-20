@@ -1,0 +1,45 @@
+---
+import { colorCollection } from '../../data/color-collection';
+---
+
+<section class="materials-section page-gutter" id="malzeme-renk">
+	<div class="materials-inner">
+		<div class="materials-copy">
+			<p class="eyebrow">MALZEME VE RENKLER</p>
+			<h2>Detaylar,<br /><em>ürüne göre.</em></h2>
+			<p>PARSBOX takı kutularını beş farklı renk seçeneğinde keşfedin. Fotoğraflarda ürünlerin tamamı, orijinal renkleriyle gösterilir.</p>
+		</div>
+		<div class="color-gallery" aria-label="PARSBOX takı kutusu renk koleksiyonu">
+			{colorCollection.map((item) => (
+				<a class="color-product" href="/urunler/#kategori-set" aria-label={`${item.name} renkli takı kutusu ürünlerini inceleyin`}>
+					<div class="color-product-photo">
+						<img src={item.image} alt={item.title} width="1446" height="1024" loading="lazy" decoding="async" />
+					</div>
+					<span class="color-product-name">{item.name}</span>
+				</a>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.materials-section { padding-block: clamp(5rem, 9vw, 9rem); background: var(--color-paper); }
+	.materials-inner { max-width: var(--content-width); margin-inline: auto; display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 4vw, 3.5rem); }
+	.materials-copy h2 { margin: 0 0 1.25rem; font-family: var(--font-display); font-size: clamp(2.8rem, 4.8vw, 4.8rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.02; }
+	.materials-copy h2 em { color: #9b8563; }
+	.materials-copy > p:last-child { max-width: 38rem; color: #625f58; font-size: 0.84rem; }
+	.color-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.75rem, 1.4vw, 1.25rem); }
+	.color-product { min-width: 0; color: #242424; text-align: center; text-decoration: none; }
+	.color-product-photo { display: grid; place-items: center; aspect-ratio: 1.22; overflow: hidden; padding: clamp(.35rem, .8vw, .75rem); background: var(--color-beige); }
+	.color-product-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+	.color-product-name { display: block; padding-top: .9rem; font-family: var(--font-display); font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.25; }
+	.color-product:focus-visible { outline: 2px solid #242424; outline-offset: 4px; }
+	@media (max-width: 900px) { .color-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	@media (max-width: 680px) {
+		.materials-inner { grid-template-columns: 1fr; gap: 2rem; }
+		.color-gallery { display: flex; overflow-x: auto; margin-right: calc(-1 * var(--page-gutter)); padding-right: var(--page-gutter); scroll-snap-type: x mandatory; scrollbar-width: thin; }
+		.color-product { flex: 0 0 76%; scroll-snap-align: start; }
+		.color-product-photo { aspect-ratio: 1.2; padding: .55rem; }
+		.color-product-name { font-size: 1.15rem; }
+	}
+</style>

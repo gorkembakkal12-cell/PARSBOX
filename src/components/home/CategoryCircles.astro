@@ -1,0 +1,33 @@
+---
+const categories = [
+	{ id: 'yuzuk', name: 'Yüzük kutuları' },
+	{ id: 'kupe', name: 'Küpe kutuları' },
+	{ id: 'kolye', name: 'Kolye kutuları' },
+	{ id: 'bileklik', name: 'Bileklik kutuları' },
+	{ id: 'set', name: 'Set kutuları' },
+];
+---
+
+<section class="circle-categories page-gutter" id="koleksiyon" aria-labelledby="circle-title">
+	<div class="circle-heading"><div><p class="eyebrow">PARSBOX KOLEKSİYONU</p><h2 id="circle-title">Takınıza uygun <em>bir form.</em></h2></div><a href="/urunler/">Tüm ürün aileleri <span aria-hidden="true">↗</span></a></div>
+	<div class="circle-track">
+		{categories.map((category) => <a class="circle-category" href={`/urunler/#kategori-${category.id}`}><span class="circle-photo" role="img" aria-label={`${category.name} gerçek ürün fotoğrafı eklenecek`}><span>FOTOĞRAF<br />EKLENECEK</span></span><span class="circle-name">{category.name}</span></a>)}
+	</div>
+</section>
+
+<style>
+	.circle-categories { padding-block: clamp(4rem, 7vw, 7rem); background: #efede7; }
+	.circle-heading, .circle-track { max-width: var(--content-width); margin-inline: auto; }
+	.circle-heading { display:flex; justify-content:space-between; align-items:end; gap:2rem; margin-bottom:2.2rem; }
+	.circle-heading h2 { margin:0; font:400 clamp(2.1rem,4vw,3.7rem)/1.05 var(--font-display); letter-spacing:-.03em; }
+	.circle-heading h2 em { color:#9b8563; }
+	.circle-heading > a { font-size:.7rem; white-space:nowrap; }
+	.circle-heading > a span { color:var(--color-champagne); }
+	.circle-track { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(1rem,3vw,3rem); }
+	.circle-category { display:grid; justify-items:center; gap:.85rem; text-align:center; }
+	.circle-photo { width:min(100%, 13rem); aspect-ratio:1; display:grid; place-items:center; border-radius:50%; background:#ded8ce; color:#6f695f; }
+	.circle-category:nth-child(even) .circle-photo { background:#e7e1d7; }
+	.circle-photo > span { padding:.4rem .55rem; border-bottom:1px solid rgba(23,23,21,.3); font-size:.52rem; line-height:1.6; letter-spacing:.12em; }
+	.circle-name { font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; }
+	@media(max-width:680px) { .circle-categories { padding-block:3.5rem; } .circle-heading { align-items:start; flex-direction:column; gap:.8rem; } .circle-track { display:flex; gap:1.1rem; overflow-x:auto; margin-right:calc(-1 * var(--page-gutter)); padding-right:var(--page-gutter); scroll-snap-type:x mandatory; scrollbar-width:thin; } .circle-category { flex:0 0 42vw; scroll-snap-align:start; } .circle-photo { width:100%; } }
+</style>

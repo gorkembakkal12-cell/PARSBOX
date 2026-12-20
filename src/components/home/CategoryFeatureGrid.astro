@@ -1,0 +1,43 @@
+---
+const categories = [
+	{ id: 'yuzuk', title: 'Yüzük kutuları' },
+	{ id: 'kolye', title: 'Kolye kutuları' },
+	{ id: 'kupe', title: 'Küpe kutuları' },
+	{ id: 'bileklik', title: 'Bileklik ve set kutuları' },
+];
+---
+
+<section class="category-feature-section page-gutter" id="koleksiyon" aria-labelledby="category-feature-title">
+	<div class="category-feature-inner">
+		<div class="category-feature-heading">
+			<div><p class="eyebrow">KATEGORİYE GÖRE KEŞFEDİN</p><h2 id="category-feature-title">Takınıza uygun<br /><em>bir form.</em></h2></div>
+			<p>Takı türüne göre PARSBOX ürün ailelerini inceleyin.</p>
+		</div>
+		<div class="category-feature-grid">
+			{categories.map((category) => <a class="category-feature" href={`/urunler/#kategori-${category.id}`}>
+				<div class="category-feature-photo" role="img" aria-label={`${category.title} için gerçek PARSBOX ürün fotoğrafı eklenecek`}><span>GERÇEK ÜRÜN FOTOĞRAFI EKLENECEK</span></div>
+				<div class="category-feature-caption"><h3>{category.title}</h3><span aria-hidden="true">↗</span></div>
+			</a>)}
+		</div>
+		<p class="category-feature-note">Fotoğraflar, gerçek PARSBOX ürün çekimleri hazır olduğunda eklenecek.</p>
+	</div>
+</section>
+
+<style>
+	.category-feature-section { padding-block:clamp(4rem,7vw,7rem); background:#efede7; }
+	.category-feature-inner { max-width:var(--content-width); margin-inline:auto; }
+	.category-feature-heading { display:flex; align-items:end; justify-content:space-between; gap:2rem; margin-bottom:2rem; }
+	.category-feature-heading h2 { margin:0; font:400 clamp(2.5rem,4.6vw,4.5rem)/1 var(--font-display); letter-spacing:-.04em; }
+	.category-feature-heading h2 em { color:#9b8563; }
+	.category-feature-heading > p { max-width:19rem; margin:0 0 .3rem; color:#625f58; font-size:.82rem; }
+	.category-feature-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(.75rem,1.5vw,1.5rem); }
+	.category-feature-photo { min-height:clamp(17rem,30vw,28rem); display:grid; place-items:center; background:#e3ddd3; color:#6f695f; }
+	.category-feature:nth-child(even) .category-feature-photo { background:#e9e4db; }
+	.category-feature-photo > span { max-width:12rem; padding:.55rem .7rem; border:1px solid rgba(23,23,21,.2); background:rgba(247,245,240,.7); font-size:.52rem; line-height:1.6; letter-spacing:.1em; text-align:center; }
+	.category-feature-caption { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-top:.75rem; }
+	.category-feature-caption h3 { margin:0; font-family:var(--font-display); font-size:clamp(1.1rem,1.6vw,1.5rem); font-weight:400; }
+	.category-feature-caption > span { color:var(--color-champagne); }
+	.category-feature-note { margin:1.2rem 0 0; color:#77736b; font-size:.62rem; }
+	@media(max-width:760px) { .category-feature-heading { display:block; } .category-feature-heading > p { margin-top:1rem; } .category-feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1rem .75rem; } .category-feature-photo { min-height:56vw; } }
+	@media(max-width:420px) { .category-feature-grid { grid-template-columns:1fr; } .category-feature-photo { min-height:76vw; } }
+</style>

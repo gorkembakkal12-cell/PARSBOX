@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+	const products = (await getCollection('products')).filter((product) => product.data.published);
+	return products.map((product) => ({ params: { slug: product.id }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const { data } = product;
+const facts = [
+	{ label: 'Ölçüler', value: data.dimensions },
+	{ label: 'Ağırlık', value: data.weight },
+	{ label: 'Malzeme', value: data.material },
+].filter((item) => item.value);
+---
+
+<BaseLayout title={`${data.title} | PARSBOX`} description={data.description}>
+	<article class="product-detail page-gutter">
+		<div class="product-detail-inner">
+			<div class="product-detail-gallery">
+				{data.images.length > 0 && data.imageStatus === 'real' ? (
+					data.images.map((image, index) => <img src={image} alt={`${data.title} ürün fotoğrafı ${index + 1}`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />)
+				) : (
+					<div class="product-detail-placeholder" role="img" aria-label="Gerçek ürün fotoğrafı eklenecek">Gerçek ürün fotoğrafı eklenecek</div>
+				)}
+			</div>
+			<div class="product-detail-copy">
+				<p class="eyebrow">{data.category.toLocaleUpperCase('tr-TR')}</p>
+				<h1>{data.title}</h1>
+				<p>{data.description}</p>
+				{data.colors.length > 0 && <p><strong>Renkler:</strong> {data.colors.join(', ')}</p>}
+				{facts.length > 0 && <dl>{facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>}
+				<a class="product-quote" href="/iletisim/">Bu ürün ailesi için teklif isteyin <span aria-hidden="true">↗</span></a>
+			</div>
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.product-detail { padding-block: clamp(3rem, 7vw, 7rem); }
+	.product-detail-inner { max-width: var(--content-width); margin-inline: auto; display: grid; grid-template-columns: 1fr 0.8fr; gap: clamp(2rem, 7vw, 7rem); }
+	.product-detail-gallery img, .product-detail-placeholder { width: 100%; min-height: 25rem; display: grid; place-items: center; background: #e8e3da; object-fit: cover; }
+	.product-detail-placeholder { color: #625f58; font-size: 0.72rem; letter-spacing: 0.08em; }
+	.product-detail-copy { align-self: center; }
+	.product-detail-copy h1 { margin: 0 0 1.25rem; font-family: var(--font-display); font-size: clamp(3rem, 5vw, 5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
+	.product-detail-copy > p:not(.eyebrow) { color: #625f58; font-size: 0.95rem; }
+	.product-detail-copy dl { margin: 1.5rem 0; border-top: 1px solid var(--color-line); }
+	.product-detail-copy dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--color-line); font-size: 0.82rem; }
+	.product-detail-copy dt { color: #625f58; }
+	.product-detail-copy dd { margin: 0; }
+	.product-quote { display: inline-flex; gap: 1rem; margin-top: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--color-champagne); font-size: 0.82rem; font-weight: 650; }
+	.product-quote span { color: var(--color-champagne); }
+	@media (max-width: 680px) { .product-detail-inner { grid-template-columns: 1fr; } .product-detail-gallery img, .product-detail-placeholder { min-height: 70vw; } }
+</style>
