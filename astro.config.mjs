@@ -12,7 +12,7 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self' data:",
-        "connect-src 'self'",
+        "connect-src 'self' https://api.web3forms.com",
         "base-uri 'self'",
         "object-src 'none'",
         "form-action 'self'",
