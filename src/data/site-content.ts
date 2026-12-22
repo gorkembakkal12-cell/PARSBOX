@@ -21,6 +21,10 @@ export interface Product {
 	image: Photo;
 	gallery: Photo[];
 	colors: string[];
+	/** Aşağıdaki üç alan sonradan eklendi; eski kayıtlarda bulunmayabilir. */
+	dimensions?: string;
+	material?: string;
+	minOrder?: string;
 	summary: string;
 	text: string;
 	visible: boolean;

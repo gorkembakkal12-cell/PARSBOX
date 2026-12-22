@@ -11,7 +11,7 @@ const allProducts = await visibleProducts(Astro.locals.getContent);
 const query = Astro.url.searchParams.get('q')?.trim() ?? '';
 const matches = createMatcher(query);
 
-const products = allProducts.filter((product) => matches(product.title, productCategories[product.category], product.summary, product.text, ...product.colors.map((color) => productColors[color])));
+const products = allProducts.filter((product) => matches(product.title, productCategories[product.category], product.summary, product.text, product.material ?? '', ...product.colors.map((color) => productColors[color])));
 const visibleCategories = Object.entries(page.categories)
 	.map(([id, category]) => ({ id, ...category }))
 	.filter((category) => matches(category.title, category.text));

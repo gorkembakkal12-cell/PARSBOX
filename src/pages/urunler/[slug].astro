@@ -7,6 +7,12 @@ import { productCategories, productColors } from '../../panel/schema';
 const product = (await visibleProducts(Astro.locals.getContent)).find(({ slug }) => slug === Astro.params.slug);
 if (!product) return Astro.rewrite('/404');
 const photos = [product.image, ...product.gallery];
+const specs = [
+	{ label: 'Ölçüler', value: product.dimensions },
+	{ label: 'Malzeme', value: product.material },
+	{ label: 'Renkler', value: product.colors.map((color) => productColors[color]).join(', ') },
+	{ label: 'Minimum sipariş', value: product.minOrder },
+].filter(({ value }) => value);
 ---
 
 <BaseLayout title={`${product.title} | PARSBOX`} description={product.summary || product.text || undefined}>
@@ -19,7 +25,11 @@ const photos = [product.image, ...product.gallery];
 				<p class="eyebrow">{productCategories[product.category].toLocaleUpperCase('tr-TR')}</p>
 				<h1>{product.title}</h1>
 				{paragraphs(product.text || product.summary).map((text) => <p>{text}</p>)}
-				{product.colors.length > 0 && <p><strong>Renkler:</strong> {product.colors.map((color) => productColors[color]).join(', ')}</p>}
+				{specs.length > 0 && (
+					<dl class="product-specs">
+						{specs.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+					</dl>
+				)}
 				<a class="product-quote" href={`/iletisim/?kutu=${product.category}&urun=${product.slug}#iletisim`}>Bu ürün için teklif isteyin <span aria-hidden="true">↗</span></a>
 			</div>
 		</div>
@@ -34,6 +44,10 @@ const photos = [product.image, ...product.gallery];
 	.product-detail-copy { align-self: center; }
 	.product-detail-copy h1 { margin: 0 0 1.25rem; font-family: var(--font-display); font-size: clamp(3rem, 5vw, 5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
 	.product-detail-copy > p:not(.eyebrow) { color: #625f58; font-size: 0.95rem; }
+	.product-specs { margin: 1.5rem 0 0.75rem; border-top: 1px solid #e0d9cd; font-size: 0.9rem; }
+	.product-specs div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: 0.7rem; border-bottom: 1px solid #e0d9cd; }
+	.product-specs dt { font-weight: 650; }
+	.product-specs dd { margin: 0; color: #625f58; overflow-wrap: anywhere; }
 	.product-quote { display: inline-flex; gap: 1rem; margin-top: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--color-champagne); font-size: 0.82rem; font-weight: 650; }
 	.product-quote span { color: var(--color-champagne); }
 	@media (max-width: 680px) { .product-detail-inner { grid-template-columns: 1fr; } .product-detail-gallery img { min-height: 70vw; } }
