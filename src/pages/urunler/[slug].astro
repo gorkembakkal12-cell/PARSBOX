@@ -20,7 +20,7 @@ const photos = [product.image, ...product.gallery];
 				<h1>{product.title}</h1>
 				{paragraphs(product.text || product.summary).map((text) => <p>{text}</p>)}
 				{product.colors.length > 0 && <p><strong>Renkler:</strong> {product.colors.map((color) => productColors[color]).join(', ')}</p>}
-				<a class="product-quote" href="/iletisim/">Bu ürün ailesi için teklif isteyin <span aria-hidden="true">↗</span></a>
+				<a class="product-quote" href={`/iletisim/?kutu=${product.category}&urun=${product.slug}#iletisim`}>Bu ürün için teklif isteyin <span aria-hidden="true">↗</span></a>
 			</div>
 		</div>
 	</article>

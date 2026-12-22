@@ -3,15 +3,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Photo from '../../components/content/Photo.astro';
 import Title from '../../components/content/Title.astro';
 import { paragraphs, visibleProducts } from '../../lib/content';
-import { productCategories } from '../../panel/schema';
+import { createMatcher } from '../../lib/search';
+import { productCategories, productColors } from '../../panel/schema';
 
 const page = await Astro.locals.getContent('catalogPage');
 const allProducts = await visibleProducts(Astro.locals.getContent);
 const query = Astro.url.searchParams.get('q')?.trim() ?? '';
-const normalizedQuery = query.toLocaleLowerCase('tr-TR');
-const matches = (...texts: string[]) => texts.join(' ').toLocaleLowerCase('tr-TR').includes(normalizedQuery);
+const matches = createMatcher(query);
 
-const products = allProducts.filter((product) => matches(product.title, productCategories[product.category], product.summary, product.text));
+const products = allProducts.filter((product) => matches(product.title, productCategories[product.category], product.summary, product.text, ...product.colors.map((color) => productColors[color])));
 const visibleCategories = Object.entries(page.categories)
 	.map(([id, category]) => ({ id, ...category }))
 	.filter((category) => matches(category.title, category.text));
@@ -31,7 +31,7 @@ const visibleCategories = Object.entries(page.categories)
 		<div class="catalog-card-grid">
 			{visibleCategories.map((category) => (
 				<article class="catalog-card" id={`kategori-${category.id}`}>
-					<a class="catalog-card-link" href={`/teklif-al/?category=${category.id}`} aria-label={`${category.title} için teklif iste`}>
+					<a class="catalog-card-link" href={`/iletisim/?kutu=${category.id}#iletisim`} aria-label={`${category.title} için teklif iste`}>
 						<div class="catalog-card-image">
 							{category.image ? (
 								<Photo photo={category.image} alt={category.image.alt || category.title} maxWidth={640} loading="lazy" />
@@ -45,13 +45,13 @@ const visibleCategories = Object.entries(page.categories)
 						<div class="catalog-card-copy">
 							<h2>{category.title}</h2>
 							<p>{category.text}</p>
-							<span class="catalog-card-action">Koleksiyonu keşfedin <span aria-hidden="true">↗</span></span>
+							<span class="catalog-card-action">Teklif isteyin <span aria-hidden="true">↗</span></span>
 						</div>
 					</a>
 				</article>
 			))}
 		</div>
-		{normalizedQuery && visibleCategories.length === 0 && products.length === 0 && (
+		{query && visibleCategories.length === 0 && products.length === 0 && (
 			<p class="catalog-empty-note">“{query}” aramasıyla eşleşen yayıma hazır ürün veya kategori bulunamadı.</p>
 		)}
 	</section>
@@ -82,7 +82,7 @@ const visibleCategories = Object.entries(page.categories)
 	<section class="catalog-contact page-gutter">
 		<div class="catalog-contact-inner">
 			<p>Markanıza özel bir kutu fikriniz mi var?</p>
-			<a href="/teklif-al/">Projenizi birlikte değerlendirelim <span aria-hidden="true">↗</span></a>
+			<a href="/iletisim/#iletisim">Projenizi birlikte değerlendirelim <span aria-hidden="true">↗</span></a>
 		</div>
 	</section>
 </BaseLayout>

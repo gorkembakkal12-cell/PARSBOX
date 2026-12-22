@@ -1,3 +1,4 @@
+import { toAscii } from '../lib/text';
 import type { Field } from './schema';
 
 export interface Problem { path: string; message: string }
@@ -12,10 +13,7 @@ const asDict = (value: unknown): Dict => (typeof value === 'object' && value !==
 const clamp = (value: unknown) => Math.min(1, Math.max(0, Number(value) || 0));
 
 export function slugify(text: string) {
-	return text
-		.toLocaleLowerCase('tr-TR')
-		.replace(/[ıçğöşü]/g, (letter) => ({ ı: 'i', ç: 'c', ğ: 'g', ö: 'o', ş: 's', ü: 'u' })[letter]!)
-		.normalize('NFD')
+	return toAscii(text)
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-+|-+$/g, '')
 		.slice(0, 80) || 'urun';

@@ -1,5 +1,25 @@
 ---
 import Title from '../content/Title.astro';
+import { visibleProducts } from '../../lib/content';
+
+interface Props { heading?: 'h1' | 'h2' }
+const { heading: Heading = 'h2' } = Astro.props;
+
+const boxTypes: Record<string, string> = {
+	yuzuk: 'Yüzük kutusu',
+	kupe: 'Küpe kutusu',
+	kolye: 'Kolye kutusu',
+	bileklik: 'Bileklik kutusu',
+	set: 'Takı seti kutusu',
+	cok: 'Diğer',
+};
+
+// Ürün ve kategori sayfalarından gelen ziyaretçinin seçimi forma hazır yazılır.
+const { searchParams } = Astro.url;
+const boxType = Object.entries(boxTypes).find(([id]) => id === searchParams.get('kutu'))?.[1];
+const productSlug = searchParams.get('urun');
+const product = productSlug ? (await visibleProducts(Astro.locals.getContent)).find(({ slug }) => slug === productSlug) : undefined;
+const message = product ? `İlgilendiğim ürün: ${product.title}` : '';
 
 const { contact } = await Astro.locals.getContent('homePage');
 ---
@@ -7,7 +27,7 @@ const { contact } = await Astro.locals.getContent('homePage');
 	<div class="home-contact-inner">
 		<div class="contact-copy">
 			<p class="contact-kicker brand-kicker"><i aria-hidden="true"></i><span>PARSBOX<sup>®</sup></span><i aria-hidden="true"></i></p>
-			<h2 id="home-contact-title"><Title text={contact.title} /></h2>
+			<Heading class="contact-title" id="home-contact-title"><Title text={contact.title} /></Heading>
 			<p class="contact-intro">{contact.text}</p>
 		</div>
 
@@ -23,9 +43,9 @@ const { contact } = await Astro.locals.getContent('homePage');
 					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2m2 0h2M9 11h2m2 0h2M9 15h2m2 0h2M10 21v-3h4v3"/></svg><span class="field-body"><span>Firma Adı</span><input name="firma" autocomplete="organization" /></span></label>
 					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m4 7 8 6 8-6"/></svg><span class="field-body"><span>E-posta Adresi <em>*</em></span><input name="email" type="email" autocomplete="email" required /></span></label>
 					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 5c-1 1 0 4 3 8s6 6 8 7c1 .5 2 0 3-1l2-2-4-4-2 2c-2-1-3-2-4-4l2-2-5-6Z"/></svg><span class="field-body"><span>Telefon Numarası</span><input name="telefon" type="tel" autocomplete="tel" /></span></label>
-					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg><span class="field-body"><span>İlgilendiğiniz Kutu Türü <em>*</em></span><select name="kutu-turu" required><option value="" selected disabled></option><option>Yüzük kutusu</option><option>Küpe kutusu</option><option>Kolye kutusu</option><option>Bileklik kutusu</option><option>Takı seti kutusu</option><option>Diğer</option></select></span><span class="select-arrow" aria-hidden="true">⌄</span></label>
+					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg><span class="field-body"><span>İlgilendiğiniz Kutu Türü <em>*</em></span><select name="kutu-turu" required><option value="" selected={!boxType} disabled></option>{Object.values(boxTypes).map((type) => <option selected={type === boxType}>{type}</option>)}</select></span><span class="select-arrow" aria-hidden="true">⌄</span></label>
 					<label class="form-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg><span class="field-body"><span>Tahmini Sipariş Adedi</span><select name="siparis-adedi"><option value="" selected></option><option>1–50</option><option>51–250</option><option>251–1.000</option><option>1.000+</option></select></span><span class="select-arrow" aria-hidden="true">⌄</span></label>
-					<label class="form-field home-form-wide message-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4z"/></svg><span class="field-body"><span>Mesajınız</span><textarea name="mesaj" rows="3"></textarea></span></label>
+					<label class="form-field home-form-wide message-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4z"/></svg><span class="field-body"><span>Mesajınız</span><textarea name="mesaj" rows="3" set:text={message} /></span></label>
 				</div>
 				<button type="submit">TEKLİF TALEBİ GÖNDER <span aria-hidden="true">⟶</span></button>
 				<p class="form-note" data-form-note>
@@ -111,7 +131,7 @@ homeQuoteForm?.addEventListener('submit', async (event) => {
 	.brand-kicker { margin-bottom: .6rem; }
 	.brand-kicker span { white-space: nowrap; font-family: var(--font-display); font-size: clamp(1.15rem, 1.65vw, 1.5rem); letter-spacing: .22em; }
 	.brand-kicker sup { font-family: var(--font-sans); font-size: .43em; letter-spacing: 0; vertical-align: top; }
-	.contact-copy h2 { margin: 0 0 .4rem; font: 400 clamp(2.1rem, 3.8vw, 3.7rem)/1.04 var(--font-display); letter-spacing: -.045em; }
+	.contact-copy .contact-title { max-width: none; margin: 0 0 .4rem; font: 400 clamp(2.1rem, 3.8vw, 3.7rem)/1.04 var(--font-display); letter-spacing: -.045em; }
 	.contact-intro { max-width: 56rem; margin: 0; color: #49352d; font: italic 400 clamp(.9rem, 1.15vw, 1.08rem)/1.35 var(--font-display); }
 	.contact-form-panel { min-width: 0; padding: clamp(1rem, 1.6vw, 1.4rem) 0 0; }
 	.form-kicker { justify-content: flex-start; gap: .8rem; margin-bottom: clamp(.6rem, 1vw, .85rem); font-family: var(--font-sans); }
@@ -139,8 +159,8 @@ homeQuoteForm?.addEventListener('submit', async (event) => {
 	.home-quote-form button { width: 100%; min-height: 2.9rem; display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .7rem; border: 1px solid rgba(230,204,177,.35); border-radius: .58rem; background: linear-gradient(100deg, #512e20, #321b13); color: #fffaf6; font: 600 .72rem/1 var(--font-sans); letter-spacing: .23em; cursor: pointer; }
 	.home-quote-form button span { font-size: 1.5rem; }
 	.home-quote-form .form-note { margin: .6rem 0 0; color: #756b65; font-size: .68rem; line-height: 1.4; text-align: center; }
-	@media (max-width: 720px) { .home-contact { padding: 2rem 1.25rem; } .contact-copy h2 { max-width: 15ch; font-size: clamp(2.3rem, 7vw, 3.5rem); } .contact-intro { max-width: 42rem; } .contact-form-panel { padding-top: 1.5rem; } .home-form-grid { column-gap: 1.2rem; } }
-	@media (max-width: 540px) { .home-contact { padding-inline: 1rem; } .contact-kicker { gap: 1rem; font-size: .68rem; letter-spacing: .25em; } .contact-kicker i { width: 2rem; } .brand-kicker { margin-bottom: 1rem; } .brand-kicker span { font-size: 1.25rem; } .contact-copy h2 { font-size: clamp(2.15rem, 10vw, 3.1rem); } .contact-intro { font-size: 1rem; } .form-kicker { margin-bottom: 1.2rem; } .home-form-grid { grid-template-columns: 1fr; row-gap: .15rem; } .home-form-wide { grid-column: auto; } .message-field,.upload-field { grid-column: auto; } .home-quote-form button { min-height: 3.6rem; font-size: .72rem; letter-spacing: .2em; } }.form-botcheck {
+	@media (max-width: 720px) { .home-contact { padding: 2rem 1.25rem; } .contact-copy .contact-title { max-width: 15ch; font-size: clamp(2.3rem, 7vw, 3.5rem); } .contact-intro { max-width: 42rem; } .contact-form-panel { padding-top: 1.5rem; } .home-form-grid { column-gap: 1.2rem; } }
+	@media (max-width: 540px) { .home-contact { padding-inline: 1rem; } .contact-kicker { gap: 1rem; font-size: .68rem; letter-spacing: .25em; } .contact-kicker i { width: 2rem; } .brand-kicker { margin-bottom: 1rem; } .brand-kicker span { font-size: 1.25rem; } .contact-copy .contact-title { font-size: clamp(2.15rem, 10vw, 3.1rem); } .contact-intro { font-size: 1rem; } .form-kicker { margin-bottom: 1.2rem; } .home-form-grid { grid-template-columns: 1fr; row-gap: .15rem; } .home-form-wide { grid-column: auto; } .message-field,.upload-field { grid-column: auto; } .home-quote-form button { min-height: 3.6rem; font-size: .72rem; letter-spacing: .2em; } }.form-botcheck {
   display: none !important;
 }
 </style>
