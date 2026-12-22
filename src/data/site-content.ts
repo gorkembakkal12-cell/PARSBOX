@@ -186,6 +186,14 @@ Bu yaklaşım, küçük ölçekli işletmelerin de marka adına ve görsel kimli
 		},
 		endnote: 'Markanız için doğru kutu çözümünü birlikte belirleyelim.',
 	},
+
+	// Köşeli parantezler durdukça KVKK sayfası taslak sayılır (bkz. lib/privacy.ts).
+	privacyPage: {
+		company: '[Şirket unvanı]',
+		address: '[Açık adres]',
+		email: '[KVKK başvuru e-postası]',
+		retention: '[Saklama süresi]',
+	},
 };
 
 export type SiteContent = typeof siteContent;

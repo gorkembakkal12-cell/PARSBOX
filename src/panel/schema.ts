@@ -129,4 +129,14 @@ export const sections: Section[] = [
 			{ name: 'endnote', label: 'Sayfa sonu cümlesi', type: 'text', rows: 1 },
 		],
 	},
+	{
+		type: 'privacyPage', path: 'kvkk', title: 'KVKK Bilgileri', view: '/kvkk/',
+		summary: 'Unvan, adres, başvuru e-postası, saklama süresi',
+		fields: [
+			{ name: 'company', label: 'Resmi unvan', type: 'text', rows: 1, required: true, help: 'Köşeli parantezleri de silin. Dört alan da dolunca sayfadaki “Taslak” uyarısı kalkar.' },
+			{ name: 'address', label: 'Açık adres', type: 'text', rows: 2, required: true },
+			{ name: 'email', label: 'KVKK başvuru e-postası', type: 'text', rows: 1, required: true },
+			{ name: 'retention', label: 'Saklama süresi', type: 'text', rows: 1, required: true, help: 'Teklif taleplerini ne kadar sakladığınız. Örn. talebin sonuçlanmasından itibaren 2 yıl' },
+		],
+	},
 ];

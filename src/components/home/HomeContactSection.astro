@@ -48,6 +48,7 @@ const { contact } = await Astro.locals.getContent('homePage');
 					<label class="form-field home-form-wide message-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4z"/></svg><span class="field-body"><span>Mesajınız</span><textarea name="mesaj" rows="3" set:text={message} /></span></label>
 				</div>
 				<button type="submit">TEKLİF TALEBİ GÖNDER <span aria-hidden="true">⟶</span></button>
+				<p class="form-note">Kişisel verilerinizin nasıl işlendiğini <a class="form-legal-link" href="/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>’nde okuyabilirsiniz.</p>
 				<p class="form-note" data-form-note>
   Teklif talebinizi form üzerinden bize iletebilirsiniz. Alternatif iletişim:
   <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info.pars3d%40gmail.com" target="_blank" rel="noopener noreferrer">info.pars3d@gmail.com</a>
@@ -158,6 +159,7 @@ homeQuoteForm?.addEventListener('submit', async (event) => {
 	.upload-field input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 	.home-quote-form button { width: 100%; min-height: 2.9rem; display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .7rem; border: 1px solid rgba(230,204,177,.35); border-radius: .58rem; background: linear-gradient(100deg, #512e20, #321b13); color: #fffaf6; font: 600 .72rem/1 var(--font-sans); letter-spacing: .23em; cursor: pointer; }
 	.home-quote-form button span { font-size: 1.5rem; }
+	.form-legal-link { text-decoration: underline; text-underline-offset: .15em; }
 	.home-quote-form .form-note { margin: .6rem 0 0; color: #756b65; font-size: .68rem; line-height: 1.4; text-align: center; }
 	@media (max-width: 720px) { .home-contact { padding: 2rem 1.25rem; } .contact-copy .contact-title { max-width: 15ch; font-size: clamp(2.3rem, 7vw, 3.5rem); } .contact-intro { max-width: 42rem; } .contact-form-panel { padding-top: 1.5rem; } .home-form-grid { column-gap: 1.2rem; } }
 	@media (max-width: 540px) { .home-contact { padding-inline: 1rem; } .contact-kicker { gap: 1rem; font-size: .68rem; letter-spacing: .25em; } .contact-kicker i { width: 2rem; } .brand-kicker { margin-bottom: 1rem; } .brand-kicker span { font-size: 1.25rem; } .contact-copy .contact-title { font-size: clamp(2.15rem, 10vw, 3.1rem); } .contact-intro { font-size: 1rem; } .form-kicker { margin-bottom: 1.2rem; } .home-form-grid { grid-template-columns: 1fr; row-gap: .15rem; } .home-form-wide { grid-column: auto; } .message-field,.upload-field { grid-column: auto; } .home-quote-form button { min-height: 3.6rem; font-size: .72rem; letter-spacing: .2em; } }.form-botcheck {
