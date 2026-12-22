@@ -1,9 +1,14 @@
+---
+import Title from '../content/Title.astro';
+
+const { contact } = await Astro.locals.getContent('homePage');
+---
 <section class="home-contact" id="iletisim" aria-labelledby="home-contact-title">
 	<div class="home-contact-inner">
 		<div class="contact-copy">
 			<p class="contact-kicker brand-kicker"><i aria-hidden="true"></i><span>PARSBOX<sup>®</sup></span><i aria-hidden="true"></i></p>
-			<h2 id="home-contact-title">Markanız İçin Birlikte Üretelim.</h2>
-			<p class="contact-intro">Takı koleksiyonunuza özel kutu çözümleri, üretim süreçleri ve kurumsal siparişleriniz için<br class="desktop-break" /> bize ulaşın. Size en uygun çözümü birlikte planlayalım.</p>
+			<h2 id="home-contact-title"><Title text={contact.title} /></h2>
+			<p class="contact-intro">{contact.text}</p>
 		</div>
 
 		<div class="contact-form-panel">
@@ -134,7 +139,7 @@ homeQuoteForm?.addEventListener('submit', async (event) => {
 	.home-quote-form button { width: 100%; min-height: 2.9rem; display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .7rem; border: 1px solid rgba(230,204,177,.35); border-radius: .58rem; background: linear-gradient(100deg, #512e20, #321b13); color: #fffaf6; font: 600 .72rem/1 var(--font-sans); letter-spacing: .23em; cursor: pointer; }
 	.home-quote-form button span { font-size: 1.5rem; }
 	.home-quote-form .form-note { margin: .6rem 0 0; color: #756b65; font-size: .68rem; line-height: 1.4; text-align: center; }
-	@media (max-width: 720px) { .home-contact { padding: 2rem 1.25rem; } .contact-copy h2 { max-width: 15ch; font-size: clamp(2.3rem, 7vw, 3.5rem); } .contact-intro { max-width: 42rem; } .desktop-break { display: none; } .contact-form-panel { padding-top: 1.5rem; } .home-form-grid { column-gap: 1.2rem; } }
+	@media (max-width: 720px) { .home-contact { padding: 2rem 1.25rem; } .contact-copy h2 { max-width: 15ch; font-size: clamp(2.3rem, 7vw, 3.5rem); } .contact-intro { max-width: 42rem; } .contact-form-panel { padding-top: 1.5rem; } .home-form-grid { column-gap: 1.2rem; } }
 	@media (max-width: 540px) { .home-contact { padding-inline: 1rem; } .contact-kicker { gap: 1rem; font-size: .68rem; letter-spacing: .25em; } .contact-kicker i { width: 2rem; } .brand-kicker { margin-bottom: 1rem; } .brand-kicker span { font-size: 1.25rem; } .contact-copy h2 { font-size: clamp(2.15rem, 10vw, 3.1rem); } .contact-intro { font-size: 1rem; } .form-kicker { margin-bottom: 1.2rem; } .home-form-grid { grid-template-columns: 1fr; row-gap: .15rem; } .home-form-wide { grid-column: auto; } .message-field,.upload-field { grid-column: auto; } .home-quote-form button { min-height: 3.6rem; font-size: .72rem; letter-spacing: .2em; } }.form-botcheck {
   display: none !important;
 }

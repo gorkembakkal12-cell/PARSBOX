@@ -1,23 +1,21 @@
 ---
-import { heroShowcase } from '../../data/hero-showcase';
+import Photo from '../content/Photo.astro';
+
+const { slides } = await Astro.locals.getContent('homePage');
 ---
 
 <section class="hero-banner" data-showcase role="region" aria-roledescription="carousel" aria-label="PARSBOX ürün vitrini">
 	<h1 class="sr-only">PARSBOX – Markanıza Özel Takı Kutuları</h1>
 	<div class="hero-banner-stage" data-showcase-stage tabindex="0" aria-describedby="hero-slider-instructions">
-		{heroShowcase.map((banner, index) => (
+		{slides.map((banner, index) => (
 			<div
 				class:list={['hero-image-slide', { 'is-active': index === 0 }]}
 				data-showcase-slide
 				data-banner-title={banner.title}
-				data-banner-eyebrow={banner.eyebrow}
-				data-banner-description={banner.description}
-				data-banner-cta={banner.ctaLabel}
-				data-banner-href={banner.ctaHref}
 				aria-hidden={index !== 0}
-				aria-label={`${index + 1} / ${heroShowcase.length}: ${banner.title}`}
+				aria-label={`${index + 1} / ${slides.length}: ${banner.title}`}
 			>
-				<img class="hero-full-image" src={banner.heroImage} alt={banner.heroImageAlt ?? ''} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} decoding="async" />
+				<Photo class="hero-full-image" photo={banner.image} alt={banner.image.alt || banner.title} maxWidth={1920} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
 			</div>
 		))}
 

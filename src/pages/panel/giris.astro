@@ -1,0 +1,29 @@
+---
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import { hasUsers, login, normalizeUsername } from '../../panel/auth';
+
+if (Astro.locals.user) return Astro.redirect('/panel/');
+
+let error: string | undefined;
+let username = '';
+if (Astro.request.method === 'POST') {
+	const form = await Astro.request.formData();
+	username = normalizeUsername(form.get('kullanici'));
+	error = await login(Astro.cookies, Astro.clientAddress, username, String(form.get('sifre') ?? ''));
+	if (!error) return Astro.redirect('/panel/', 303);
+	Astro.response.status = 401;
+} else if (!(await hasUsers())) {
+	return Astro.redirect('/panel/kurulum/');
+}
+---
+
+<PanelLayout title="Giriş">
+	<h1>PARSBOX Panel</h1>
+	<p class="muted">Sitenizi düzenlemek için giriş yapın.</p>
+	{error && <p class="alert" role="alert">{error}</p>}
+	<form class="card stack" method="post">
+		<label>Kullanıcı adı<input name="kullanici" value={username} autocomplete="username" autocapitalize="none" required /></label>
+		<label>Şifre<input name="sifre" type="password" autocomplete="current-password" required /></label>
+		<button class="primary">Giriş yap</button>
+	</form>
+</PanelLayout>

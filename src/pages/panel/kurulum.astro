@@ -1,0 +1,33 @@
+---
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import { createFirstAdmin, hasUsers, login, MIN_PASSWORD, normalizeUsername } from '../../panel/auth';
+
+if (await hasUsers()) return Astro.redirect('/panel/giris/');
+
+let error: string | undefined;
+let username = '';
+if (Astro.request.method === 'POST') {
+	const form = await Astro.request.formData();
+	username = normalizeUsername(form.get('kullanici'));
+	const password = String(form.get('sifre') ?? '');
+	error = password === form.get('tekrar')
+		? await createFirstAdmin(String(form.get('anahtar') ?? '').trim(), username, password)
+		: 'Şifreler aynı değil.';
+	error ??= await login(Astro.cookies, Astro.clientAddress, username, password);
+	if (!error) return Astro.redirect('/panel/', 303);
+	Astro.response.status = 400;
+}
+---
+
+<PanelLayout title="Kurulum">
+	<h1>İlk kurulum</h1>
+	<p class="muted">Panelin yönetici hesabını oluşturun. Bu sayfa yalnızca bir kez kullanılabilir.</p>
+	{error && <p class="alert" role="alert">{error}</p>}
+	<form class="card stack" method="post">
+		<label>Kurulum anahtarı<input name="anahtar" type="password" autocomplete="off" required /></label>
+		<label>Kullanıcı adı<input name="kullanici" value={username} autocomplete="username" autocapitalize="none" required /></label>
+		<label>Şifre (en az {MIN_PASSWORD} karakter)<input name="sifre" type="password" minlength={MIN_PASSWORD} autocomplete="new-password" required /></label>
+		<label>Şifre tekrar<input name="tekrar" type="password" minlength={MIN_PASSWORD} autocomplete="new-password" required /></label>
+		<button class="primary">Hesabı oluştur</button>
+	</form>
+</PanelLayout>

@@ -1,0 +1,37 @@
+---
+import PanelLayout from '../../../layouts/PanelLayout.astro';
+import { siteContent } from '../../../data/site-content';
+import { withDefaults } from '../../../lib/content';
+import { readContent } from '../../../panel/db';
+import { sections } from '../../../panel/schema';
+
+const section = sections.find(({ path }) => path === Astro.params.bolum);
+if (!section) return Astro.redirect('/panel/');
+
+const row = await readContent(section.type);
+const state = {
+	section,
+	version: row?.version ?? 0,
+	data: withDefaults(siteContent[section.type] as unknown, row ? JSON.parse(row.data) : undefined),
+};
+const savedAt = row && new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Istanbul' }).format(row.updated_at);
+---
+
+<PanelLayout title={section.title}>
+	<p class="crumb"><a href="/panel/">← Tüm bölümler</a></p>
+	<h1>{section.title}</h1>
+	<p class="muted">{row ? `Son kayıt: ${savedAt}, ${row.updated_by}` : 'Henüz panelden kaydedilmedi.'}</p>
+	<form data-editor novalidate>
+		<div data-fields></div>
+		<div class="savebar">
+			<p data-status role="status"></p>
+			<a class="button" href={section.view} target="_blank">Sitede gör</a>
+			<button class="primary" type="submit">Kaydet</button>
+		</div>
+	</form>
+	<script is:inline type="application/json" id="editor-state" set:html={JSON.stringify(state).replace(/</g, '\\u003c')} />
+</PanelLayout>
+
+<script>
+	import '../../../panel/editor';
+</script>

@@ -1,0 +1,10 @@
+---
+/** Başlık metni: yeni satır <br>, *yıldız arası* <em> olur. */
+interface Props { text: string }
+
+// Kalan özellikler, üst bileşenin stil kapsamını <em> etiketine taşır.
+const { text, ...scope } = Astro.props;
+const lines = text.trim().split(/\r?\n/).map((line) => line.split(/(\*[^*]+\*)/).filter(Boolean));
+---
+
+{lines.map((line, index) => <>{index > 0 && <br />}{line.map((part) => /^\*[^*]+\*$/.test(part) ? <em {...scope}>{part.slice(1, -1)}</em> : part)}</>)}

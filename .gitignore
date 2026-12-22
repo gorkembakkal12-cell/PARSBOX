@@ -35,3 +35,8 @@ backup-png-2026-12-20/
 # Local backup files and unused customizer exports
 /src/styles/global.css.final-backup
 /public/images/products/customizer/*.png
+
+# Cloudflare local state and secrets
+.wrangler/
+.cloudflare/
+.dev.vars*

@@ -1,19 +1,20 @@
 ---
+import Title from '../content/Title.astro';
+import { paragraphs } from '../../lib/content';
+
+const { intro } = await Astro.locals.getContent('homePage');
 ---
 
 <section class="shop-category-section" aria-labelledby="shop-category-title" data-color-rail>
 	<div class="shop-category-inner">
 		<header class="shop-category-heading">
 			<div class="collection-heading-top">
-				<span class="collection-label">Markanıza Özel Takı Kutuları</span>
+				<span class="collection-label">{intro.label}</span>
 				<a class="all-sets-link" href="/urunler/#kategori-set">Tüm Setleri Gör <span aria-hidden="true">⟶</span></a>
 			</div>
-			<h2 id="shop-category-title">HER MARKA İÇİN ÖZEL ÜRETİM</h2>
+			<h2 id="shop-category-title"><Title text={intro.title} /></h2>
 			<div class="shop-category-intro">
-				<p class="shop-category-lead">PARSBOX olarak, takı sunumunun marka deneyiminin önemli bir parçası olduğuna inanıyoruz. Kuyumcular, takı markaları ve profesyonel işletmeler için markaya özel takı kutuları tasarlıyor ve üretiyoruz.</p>
-				<p>Üretim anlayışımızın merkezinde esneklik bulunuyor. Geleneksel ambalaj üretiminde karşılaşılan yüksek minimum sipariş adetlerine alternatif olarak, ihtiyaçlarınıza uygun daha düşük adetlerde özel üretim imkânı sunuyoruz.</p>
-				<p>Markanızın kimliğine uygun renk seçenekleri, kişiye özel tasarımlar ve logo uygulamalarıyla kutularınızı farklılaştırıyoruz. 3D baskı teknolojisi sayesinde tasarım ve üretim süreçlerini daha esnek, kontrollü ve erişilebilir hale getiriyoruz.</p>
-				<p>İster butik bir takı markası olun ister yüksek adetli üretim yapan bir işletme; PARSBOX olarak markanızın ihtiyaçlarına uygun, estetik ve özgün takı kutusu çözümleri sunuyoruz.</p>
+				{paragraphs(intro.text).map((text, index) => <p class:list={{ 'shop-category-lead': index === 0 }}>{text}</p>)}
 			</div>
 		</header>
 	</div>

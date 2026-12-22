@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { Photo } from '../../data/site-content';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width'> {
+	photo: Photo;
+	/** Fotoğrafın ekranda kapladığı en büyük genişlik (piksel). */
+	maxWidth: number;
+	alt?: string;
+}
+
+const { photo, maxWidth, alt = photo.alt, class: className, ...rest } = Astro.props;
+
+// Panelden yüklenen her fotoğrafın 800 piksellik küçük bir kopyası da vardır.
+const hasSmall = photo.src.startsWith('/medya/') && (photo.width ?? 0) > 800;
+const srcset = hasSmall ? `${photo.src}?kucuk 800w, ${photo.src} ${photo.width}w` : undefined;
+
+// Güvenlik politikası satır içi stile izin vermediği için odak noktası global.css sınıflarıyla verilir.
+const step = (value: number) => Math.min(100, Math.max(0, Math.round(value * 10) * 10));
+const focus = photo.focus && `photo-focus focus-x-${step(photo.focus.x)} focus-y-${step(photo.focus.y)}`;
+---
+
+<img src={photo.src} srcset={srcset} sizes={srcset && `(max-width: ${maxWidth}px) 100vw, ${maxWidth}px`} alt={alt} class:list={[className, focus]} decoding="async" {...rest} />

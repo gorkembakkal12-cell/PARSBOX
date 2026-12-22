@@ -1,65 +1,27 @@
 ---
-const galleryColumns = [
-	[
-		{
-			image: '/images/products/customizer/source-clean.webp',
-			alt: 'AYLİN baskılı özel tasarım PARSBOX takı kutusu',
-			caption: 'Markanıza Özel Tasarım',
-		},
-		{
-			image: '/images/products/color-collection/beyaz-altin-taki-duzeni.webp',
-			alt: 'Beyaz PARSBOX kutusunda altın takı düzeni',
-			caption: 'Beyaz Takı Kutusu',
-		},
-	],
-	[
-		{
-			image: '/images/products/color-collection/cikolata-kahvesi-taki-kutulari.webp',
-			alt: 'Çikolata kahvesi PARSBOX takı kutusu ve altın takı seti',
-			caption: 'Çikolata Kahvesi Kutu',
-		},
-		{
-			image: '/images/hero/aylin-kahverengi-kutu.webp',
-			alt: 'Açık ve kapalı AYLİN baskılı kahverengi PARSBOX kutusu',
-			caption: 'Kutu Tasarımı',
-		},
-	],
-	[
-		{
-			image: '/images/products/color-collection/kirmizi-altin-taki-seti.webp',
-			alt: 'Kırmızı PARSBOX kutuda altın takı seti',
-			caption: 'Kırmızı Takı Kutusu',
-		},
-		{
-			image: '/images/products/color-collection/lila-taki-kutularinda-altin-set.webp',
-			alt: 'Lila PARSBOX kutuda altın takı seti',
-			caption: 'Lila Set Kutusu',
-		},
-	],
-];
+import Photo from '../content/Photo.astro';
+import Title from '../content/Title.astro';
 
-const galleryItems = [
-	galleryColumns[0][0], galleryColumns[1][0], galleryColumns[2][0],
-	galleryColumns[0][1], galleryColumns[1][1], galleryColumns[2][1],
-];
+const collection = await Astro.locals.getContent('homeCollection');
+const cards = collection.cards.filter((card) => card.visible);
 ---
 
 <section class="box-collection" aria-labelledby="box-collection-title">
 	<div class="box-collection-inner">
 		<div class="box-collection-kicker">
 			<span aria-hidden="true">→</span>
-			<span>ÜRÜN KOLEKSİYONU</span>
+			<span>{collection.kicker}</span>
 			<span aria-hidden="true">+</span>
 		</div>
-		<h2 id="box-collection-title">Kutu Koleksiyonumuz</h2>
-		<p class="box-collection-intro">Farklı renk ve tasarımlarla, her stile uyum sağlayan özel takı kutuları.</p>
+		<h2 id="box-collection-title"><Title text={collection.title} /></h2>
+		<p class="box-collection-intro">{collection.text}</p>
 
 		<div class="box-collection-grid">
-			{galleryItems.map((item) => (
-				<a class="box-collection-card" href="/urunler/">
-					<img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+			{cards.map((card) => (
+				<a class="box-collection-card" href={card.link || '/urunler/'}>
+					<Photo photo={card.image} alt={card.image.alt || card.title} maxWidth={640} loading="lazy" />
 					<span class="box-collection-caption">
-						<span>{item.caption}</span>
+						<span>{card.title}</span>
 						<span class="box-collection-arrow" aria-hidden="true">→</span>
 					</span>
 				</a>

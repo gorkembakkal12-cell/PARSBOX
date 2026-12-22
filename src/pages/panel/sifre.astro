@@ -1,0 +1,27 @@
+---
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import { changeOwnPassword, MIN_PASSWORD } from '../../panel/auth';
+
+let error: string | undefined;
+let done = false;
+if (Astro.request.method === 'POST') {
+	const form = await Astro.request.formData();
+	const next = String(form.get('yeni') ?? '');
+	error = next === form.get('tekrar')
+		? await changeOwnPassword(Astro.cookies, Astro.locals.user!, String(form.get('mevcut') ?? ''), next)
+		: 'Yeni şifreler aynı değil.';
+	done = !error;
+}
+---
+
+<PanelLayout title="Şifrem">
+	<h1>Şifremi değiştir</h1>
+	{error && <p class="alert" role="alert">{error}</p>}
+	{done && <p class="success" role="status">Şifreniz değişti. Diğer cihazlardaki oturumlar kapatıldı.</p>}
+	<form class="card stack form" method="post">
+		<label>Mevcut şifre<input name="mevcut" type="password" autocomplete="current-password" required /></label>
+		<label>Yeni şifre (en az {MIN_PASSWORD} karakter)<input name="yeni" type="password" minlength={MIN_PASSWORD} autocomplete="new-password" required /></label>
+		<label>Yeni şifre tekrar<input name="tekrar" type="password" minlength={MIN_PASSWORD} autocomplete="new-password" required /></label>
+		<button class="primary">Değiştir</button>
+	</form>
+</PanelLayout>

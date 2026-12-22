@@ -1,22 +1,8 @@
 ---
-const galleryItems = [
-	{
-		image: '/images/products/color-collection/cikolata-kahvesi-taki-kutulari.webp',
-		alt: 'Çikolata kahvesi tonlarında PARSBOX takı kutuları',
-	},
-	{
-		image: '/images/products/color-collection/beyaz-altin-taki-duzeni.webp',
-		alt: 'Altın takılar için beyaz PARSBOX sunum kutusu',
-	},
-	{
-		image: '/images/products/color-collection/kirmizi-altin-taki-seti.webp',
-		alt: 'Altın takı setiyle kırmızı PARSBOX kutusu',
-	},
-	{
-		image: '/images/products/color-collection/lila-taki-kutularinda-altin-set.webp',
-		alt: 'Altın takı setiyle lila PARSBOX kutusu',
-	},
-];
+import Photo from '../content/Photo.astro';
+import Title from '../content/Title.astro';
+
+const { colors } = await Astro.locals.getContent('homePage');
 ---
 
 <section class="editorial-gallery" aria-labelledby="editorial-gallery-title">
@@ -24,16 +10,16 @@ const galleryItems = [
 		<div class="editorial-gallery-kicker" aria-label="Renk koleksiyonu">
 			<span class="kicker-rule" aria-hidden="true"></span>
 			<span class="kicker-diamond" aria-hidden="true">✦</span>
-			<span>RENK KOLEKSİYONU</span>
+			<span>{colors.kicker}</span>
 			<span class="kicker-diamond" aria-hidden="true">✦</span>
 			<span class="kicker-rule" aria-hidden="true"></span>
 		</div>
-		<h2 id="editorial-gallery-title">Zarif Renk Seçenekleri</h2>
-		<p class="editorial-gallery-subtitle">Her stile uyum sağlayan, özenle seçilmiş renk paleti.</p>
+		<h2 id="editorial-gallery-title"><Title text={colors.title} /></h2>
+		<p class="editorial-gallery-subtitle">{colors.text}</p>
 		<div class="editorial-gallery-grid">
-			{galleryItems.map((item) => (
+			{colors.photos.map((photo) => (
 				<figure class="editorial-gallery-item">
-					<img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+					<Photo photo={photo} maxWidth={640} loading="lazy" />
 				</figure>
 			))}
 		</div>

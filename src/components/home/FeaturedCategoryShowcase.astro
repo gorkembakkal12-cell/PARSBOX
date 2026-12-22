@@ -1,37 +1,14 @@
 ---
-const reasons = [
-	{
-		title: 'Düşük Adetli Üretim',
-		text: 'Yüksek minimum sipariş zorunluluğu olmadan, ihtiyacınıza uygun adetlerde üretim imkânı.',
-	},
-	{
-		title: 'Markanıza Özel Tasarım',
-		text: 'Firmanızın ismine, marka kimliğine ve beklentilerinize uygun özgün kutu tasarımları.',
-	},
-	{
-		title: 'Kişiye Özel Renk Seçenekleri',
-		text: 'Geniş renk alternatifleriyle markanızın tarzına uygun üretim çözümleri.',
-	},
-	{
-		title: 'Logo ve Marka Uygulaması',
-		text: 'Takı kutularınızda firmanızın logosuna ve kurumsal kimliğine yer verme imkânı.',
-	},
-	{
-		title: 'Esnek Üretim Teknolojisi',
-		text: '3D baskı teknolojisi sayesinde farklı tasarım, renk ve üretim taleplerine uyum sağlayan çözümler.',
-	},
-	{
-		title: 'Doğrudan Üreticiden Çözüm',
-		text: 'Tasarım ve üretim süreçlerini doğrudan yöneterek ihtiyaçlarınıza özel, esnek üretim yaklaşımı.',
-	},
-];
+import Title from '../content/Title.astro';
+
+const { reasons } = await Astro.locals.getContent('homePage');
 ---
 
 <section class="reasons-section" id="one-cikan-urunler" aria-labelledby="reasons-title">
 	<div class="reasons-content">
-		<h2 id="reasons-title">TAKI KUTULARINDA NEDEN PARSBOX'U TERCİH ETMELİSİNİZ?</h2>
+		<h2 id="reasons-title"><Title text={reasons.title} /></h2>
 		<ul class="reasons-list">
-			{reasons.map((reason) => (
+			{reasons.items.map((reason) => (
 				<li>
 					<strong>{reason.title}:</strong> {reason.text}
 				</li>

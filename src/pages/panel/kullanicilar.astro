@@ -1,0 +1,73 @@
+---
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import { createUser, deleteUser, listUsers, MIN_PASSWORD, normalizeUsername, setPassword } from '../../panel/auth';
+
+const me = Astro.locals.user!;
+if (me.role !== 'admin') return Astro.redirect('/panel/');
+
+let error: string | undefined;
+let message: string | undefined;
+if (Astro.request.method === 'POST') {
+	const form = await Astro.request.formData();
+	const id = Number(form.get('id'));
+	const password = String(form.get('sifre') ?? '');
+	switch (form.get('islem')) {
+		case 'ekle': {
+			const username = normalizeUsername(form.get('kullanici'));
+			error = await createUser(username, password, String(form.get('yetki')));
+			message = `${username} eklendi.`;
+			break;
+		}
+		case 'sifre':
+			error = id === me.id ? 'Kendi şifrenizi “Şifrem” sayfasından değiştirin.' : await setPassword(id, password);
+			message = 'Şifre değişti.';
+			break;
+		case 'sil':
+			// Yönetici kendini silemediği için panelde her zaman en az bir yönetici kalır.
+			if (id === me.id) error = 'Kendi hesabınızı silemezsiniz.';
+			else await deleteUser(id);
+			message = 'Kullanıcı silindi.';
+			break;
+	}
+}
+const users = await listUsers();
+---
+
+<PanelLayout title="Kullanıcılar">
+	<h1>Kullanıcılar</h1>
+	{error ? <p class="alert" role="alert">{error}</p> : message && <p class="success" role="status">{message}</p>}
+	<ul class="users">
+		{users.map((user) => (
+			<li class="card">
+				<div><strong>{user.username}</strong> <span class="muted">{user.role === 'admin' ? 'Yönetici' : 'Düzenleyici'}{user.id === me.id && ' (siz)'}</span></div>
+				{user.id !== me.id && (
+					<details>
+						<summary>Şifre veya silme</summary>
+						<form method="post" class="inline">
+							<input type="hidden" name="id" value={user.id} />
+							<input name="sifre" type="password" placeholder="Yeni şifre" aria-label={`${user.username} için yeni şifre`} minlength={MIN_PASSWORD} autocomplete="new-password" required />
+							<button name="islem" value="sifre">Şifreyi değiştir</button>
+						</form>
+						<form method="post">
+							<input type="hidden" name="id" value={user.id} />
+							<button class="danger" name="islem" value="sil">{user.username} hesabını kalıcı olarak sil</button>
+						</form>
+					</details>
+				)}
+			</li>
+		))}
+	</ul>
+
+	<h2>Yeni kullanıcı</h2>
+	<form class="card stack form" method="post">
+		<label>Kullanıcı adı<input name="kullanici" autocomplete="off" autocapitalize="none" required /></label>
+		<label>Şifre (en az {MIN_PASSWORD} karakter)<input name="sifre" type="password" minlength={MIN_PASSWORD} autocomplete="new-password" required /></label>
+		<label>Yetki
+			<select name="yetki">
+				<option value="editor">Düzenleyici: yalnızca site içeriğini değiştirir</option>
+				<option value="admin">Yönetici: kullanıcı da ekler ve siler</option>
+			</select>
+		</label>
+		<button class="primary" name="islem" value="ekle">Ekle</button>
+	</form>
+</PanelLayout>

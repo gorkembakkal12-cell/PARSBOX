@@ -1,0 +1,13 @@
+---
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import { sections } from '../../panel/schema';
+---
+
+<PanelLayout title="Site içeriği">
+	<h1>Neyi düzenlemek istersiniz?</h1>
+	<ul class="tiles">
+		{sections.map((section) => (
+			<li><a class="card" href={`/panel/duzenle/${section.path}/`}><strong>{section.title}</strong><span class="muted">{section.summary}</span></a></li>
+		))}
+	</ul>
+</PanelLayout>

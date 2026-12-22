@@ -1,26 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/content/Photo.astro';
+import Title from '../components/content/Title.astro';
+import { paragraphs } from '../lib/content';
 
 const title = 'Hakkımızda | PARSBOX';
 const description = 'PARSBOX’un takı markaları için geliştirdiği markaya özel, esnek ve özenli takı kutusu üretim yaklaşımını keşfedin.';
 
-const principles = [
-  {
-    number: '01',
-    title: 'Markaya özel tasarım',
-    text: 'Renk, logo ve kutu modeli tercihlerinizi markanızın sunum diliyle uyumlu hale getiriyoruz.',
-  },
-  {
-    number: '02',
-    title: 'Esnek üretim yaklaşımı',
-    text: 'Yüksek adet zorunluluğuna bağlı kalmadan, ihtiyacınıza uygun üretim seçeneklerini birlikte değerlendiriyoruz.',
-  },
-  {
-    number: '03',
-    title: 'Modern üretim',
-    text: '3D baskı teknolojisiyle farklı tasarım ve renk seçeneklerini üretime taşıyoruz.',
-  },
-];
+const { hero, story, principles, cta } = await Astro.locals.getContent('aboutPage');
 ---
 
 <BaseLayout title={title} description={description}>
@@ -28,16 +15,9 @@ const principles = [
     <div class="about-inner">
       <div class="about-copy">
         <p class="eyebrow">PARSBOX HAKKINDA</p>
-        <h1>İlk izlenim,<br /><em>özenle başlar.</em></h1>
-        <p class="about-lead">
-          Takı kutusu, bir ürünün sunumunda küçük görünen ama hissi belirleyen bir detaydır.
-          PARSBOX olarak bu ilk karşılaşmayı, markanızın değerini yansıtan bir deneyime dönüştürmek için çalışıyoruz.
-        </p>
-        <p class="about-description">
-          Takı markaları ve kuyumcular için 3D baskı teknolojisiyle kutu çözümleri geliştiriyoruz.
-          Markanıza uygun renk, logo ve model seçeneklerini; ihtiyaç duyduğunuz sipariş miktarıyla
-          birlikte değerlendirerek daha esnek bir üretim yaklaşımı sunuyoruz.
-        </p>
+        <h1><Title text={hero.title} /></h1>
+        <p class="about-lead">{hero.lead}</p>
+        {paragraphs(hero.text).map((text) => <p class="about-description">{text}</p>)}
         <div class="about-actions">
           <a class="button button-dark" href="/urunler/">Ürün ailelerini keşfedin <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="/iletisim/#iletisim">Projeniz için teklif alın <span aria-hidden="true">→</span></a>
@@ -45,14 +25,7 @@ const principles = [
       </div>
 
       <figure class="about-photo">
-        <img
-          src="/images/hero/parsbox-pudra-pembe-taki-kutusu.webp"
-          alt="Pudra pembe PARSBOX takı kutusu ve içinde sergilenen takı seti"
-          loading="eager"
-          fetchpriority="high"
-          width="2172"
-          height="724"
-        />
+        <Photo photo={hero.image} maxWidth={900} loading="eager" fetchpriority="high" />
         <figcaption><span>PARSBOX</span> TAKI KUTUSU KOLEKSİYONU</figcaption>
       </figure>
     </div>
@@ -62,20 +35,10 @@ const principles = [
     <div class="story-inner">
       <div class="story-heading">
         <p class="eyebrow">YAKLAŞIMIMIZ</p>
-        <h2>Her marka,<br /><em>kendi sunum dilini</em> taşır.</h2>
+        <h2><Title text={story.title} /></h2>
       </div>
       <div class="story-copy">
-        <p>
-          Bir takı kutusu yalnızca ürünü korumaz; müşterinizin markanızla kurduğu ilk fiziksel
-          teması da tamamlar. Bu nedenle tasarımın, rengin ve küçük ayrıntıların bir bütün olarak
-          düşünülmesi gerektiğine inanıyoruz.
-        </p>
-        <p>
-          PARSBOX'ta süreci ihtiyaçlarınızı dinleyerek başlatıyoruz. Kutu modelini, renk seçimini
-          ve logo uygulamasını birlikte netleştiriyor; seçtiğiniz çözüme uygun üretim planını
-          oluşturuyoruz. Amacımız, her ölçekteki takı markasının kendi kimliğini yansıtan bir
-          sunuma ulaşabilmesine yardımcı olmak.
-        </p>
+        {paragraphs(story.text).map((text) => <p>{text}</p>)}
       </div>
     </div>
   </section>
@@ -84,12 +47,12 @@ const principles = [
     <div class="principles-inner">
       <div class="principles-intro">
         <p class="eyebrow">PARSBOX'UN FARKI</p>
-        <h2>İhtiyacınıza göre<br /><em>şekillenen çözümler.</em></h2>
+        <h2><Title text={principles.title} /></h2>
       </div>
       <div class="principles-grid">
-        {principles.map((item) => (
+        {principles.items.map((item, index) => (
           <article class="principle-item">
-            <span class="principle-number">{item.number}</span>
+            <span class="principle-number">{String(index + 1).padStart(2, '0')}</span>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
           </article>
@@ -101,8 +64,8 @@ const principles = [
   <section class="about-cta page-gutter">
     <div class="about-cta-inner">
       <p class="eyebrow">BİRLİKTE TASARLAYALIM</p>
-      <h2>Markanız için<br /><em>doğru kutuyu</em> birlikte bulalım.</h2>
-      <p>İhtiyacınızı ve fikrinizi paylaşın; size uygun kutu seçeneklerini birlikte değerlendirelim.</p>
+      <h2><Title text={cta.title} /></h2>
+      <p>{cta.text}</p>
       <a class="button button-light" href="/iletisim/#iletisim">Teklif talebinde bulunun <span aria-hidden="true">→</span></a>
     </div>
   </section>

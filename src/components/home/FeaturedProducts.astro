@@ -1,17 +1,17 @@
 ---
-const steps = [
-	{ number: '01', title: 'Ürün Seçimi', description: 'Model, ölçü ve renginizi belirleyin.', icon: 'box' },
-	{ number: '02', title: 'Sipariş Oluşturma', description: 'Adet ve özel taleplerinizi bizimle paylaşın.', icon: 'order' },
-	{ number: '03', title: 'Üretim', description: 'Siparişiniz, yüksek kalite standartlarında üretilir.', icon: 'layers' },
-	{ number: '04', title: 'Teslimat', description: 'Hazırlanan siparişiniz güvenle adresinize ulaştırılır.', icon: 'delivery' },
-];
+import Title from '../content/Title.astro';
+
+const { process: orderProcess } = await Astro.locals.getContent('homePage');
+// Simgeler sıraya bağlıdır; panelde adım sayısı bu yüzden dörtte sabittir.
+const icons = ['box', 'order', 'layers', 'delivery'];
+const steps = orderProcess.steps.slice(0, icons.length).map((step, index) => ({ ...step, number: `0${index + 1}`, icon: icons[index] }));
 ---
 
 <section class="order-process" id="yeni-gelenler" aria-labelledby="order-process-title">
 	<div class="order-process-inner">
 		<p class="order-process-wordmark" aria-label="PARSBOX">P A R S B O X<sup>®</sup></p>
-		<h2 id="order-process-title">Sipariş Sürecimiz</h2>
-		<p class="order-process-intro">Siparişiniz, seçimden teslimata kadar özenle yönetilir.</p>
+		<h2 id="order-process-title"><Title text={orderProcess.title} /></h2>
+		<p class="order-process-intro">{orderProcess.text}</p>
 
 		<ol class="order-steps">
 			{steps.map((step) => (
@@ -26,7 +26,7 @@ const steps = [
 					</div>
 					<span class="step-number">{step.number}</span>
 					<h3>{step.title}</h3>
-					<p>{step.description}</p>
+					<p>{step.text}</p>
 				</li>
 			))}
 		</ol>

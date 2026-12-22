@@ -1,62 +1,29 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/content/Photo.astro';
+import Title from '../../components/content/Title.astro';
+import { paragraphs, visibleProducts } from '../../lib/content';
+import { productCategories } from '../../panel/schema';
 
-const allProducts = (await getCollection('products')).filter((product) => product.data.published);
+const page = await Astro.locals.getContent('catalogPage');
+const allProducts = await visibleProducts(Astro.locals.getContent);
 const query = Astro.url.searchParams.get('q')?.trim() ?? '';
 const normalizedQuery = query.toLocaleLowerCase('tr-TR');
-const products = normalizedQuery
-	? allProducts.filter((product) => `${product.data.title} ${product.data.category} ${product.data.description}`.toLocaleLowerCase('tr-TR').includes(normalizedQuery))
-	: allProducts;
+const matches = (...texts: string[]) => texts.join(' ').toLocaleLowerCase('tr-TR').includes(normalizedQuery);
 
-// Ürün fotoğraflarını eklemek için ilgili görseli public/images/products/catalog/ klasörüne koyup
-// aşağıdaki image alanına örneğin "/images/products/catalog/yuzuk-kutulari.webp" yazın.
-const categories = [
-	{
-		id: 'yuzuk',
-		label: 'Yüzük Kutuları',
-		description: 'Tekli yüzük sunumları ve özel koleksiyonlar için markanıza uygun kutu çözümleri.',
-		image: '/images/products/catalog/yuzuk-kutulari.webp',
-	},
-	{
-		id: 'kupe',
-		label: 'Küpe Kutuları',
-		description: 'Küpe tasarımlarınızı tamamlayan, sade ve özenli sunum seçenekleri.',
-		image: '/images/products/catalog/kupe-kutulari.webp',
-	},
-	{
-		id: 'kolye',
-		label: 'Kolye Kutuları',
-		description: 'Kolye ve kolye ucu koleksiyonları için farklı form ve renk alternatifleri.',
-		image: '/images/products/catalog/kolye-kutulari.webp',
-	},
-	{
-		id: 'bileklik',
-		label: 'Bileklik Kutuları',
-		description: 'Bileklik ve bilezik sunumuna yönelik estetik, kullanışlı kutu tasarımları.',
-		image: '/images/products/catalog/bileklik-kutulari.webp',
-	},
-	{
-		id: 'set',
-		label: 'Set ve Çok Amaçlı Kutular',
-		description: 'Birden fazla takıyı bir arada sunmak isteyen markalar için bütünlüklü çözümler.',
-		image: '/images/products/catalog/set-cok-amacli-gecici.webp',
-	},
-];
-
-const matchingCategories = normalizedQuery
-	? categories.filter((category) => `${category.label} ${category.description}`.toLocaleLowerCase('tr-TR').includes(normalizedQuery))
-	: categories;
-const visibleCategories = normalizedQuery ? matchingCategories : categories;
+const products = allProducts.filter((product) => matches(product.title, productCategories[product.category], product.summary, product.text));
+const visibleCategories = Object.entries(page.categories)
+	.map(([id, category]) => ({ id, ...category }))
+	.filter((category) => matches(category.title, category.text));
 ---
 
 <BaseLayout title="Takı Kutusu Koleksiyonu | PARSBOX" description="PARSBOX takı kutusu koleksiyonunu keşfedin. Markanıza özel renk, logo ve tasarım seçenekleriyle yüzük, küpe, kolye, bileklik ve set kutuları.">
 <section class="catalog-intro page-gutter" aria-labelledby="catalog-title">
 		<div class="catalog-intro-inner">
-			<p class="catalog-script">Konseptimiz</p>
-			<h1 id="catalog-title">ÖZGÜN TASARIM, ESNEK ÜRETİM</h1>
-			<p class="catalog-lead">PARSBOX ürün koleksiyonu; takı markaları ve kuyumcular için markaya özel tasarlanabilen, farklı renk ve kutu formlarında takı kutusu çözümlerini bir araya getirir.</p>
-			<p class="catalog-description">Takı kutusunu yalnızca ürünü taşıyan bir ambalaj olarak değil, markanızın müşteriye sunduğu deneyimin tamamlayıcı bir parçası olarak görüyoruz. 3D baskı teknolojisiyle şekillenen üretim yaklaşımımız; kutu formu, renk, logo uygulaması ve tasarım detaylarında esneklik sağlar. Geleneksel ambalaj üretiminde karşılaşılan yüksek minimum sipariş adetlerine alternatif olarak daha esnek miktarlarda üretim planlaması yapıyor; yüzük, küpe, kolye, bileklik ve set sunumları için ihtiyaçlarınıza uygun çözümler geliştiriyoruz. Her talebi ürünün formunu ve markanızın görsel kimliğini dikkate alarak değerlendiriyoruz.</p>
+			<p class="catalog-script">{page.script}</p>
+			<h1 id="catalog-title"><Title text={page.title} /></h1>
+			<p class="catalog-lead">{page.lead}</p>
+			{paragraphs(page.text).map((text) => <p class="catalog-description">{text}</p>)}
 		</div>
 	</section>
 
@@ -64,20 +31,20 @@ const visibleCategories = normalizedQuery ? matchingCategories : categories;
 		<div class="catalog-card-grid">
 			{visibleCategories.map((category) => (
 				<article class="catalog-card" id={`kategori-${category.id}`}>
-					<a class="catalog-card-link" href={`/teklif-al/?category=${category.id}`} aria-label={`${category.label} için teklif iste`}>
+					<a class="catalog-card-link" href={`/teklif-al/?category=${category.id}`} aria-label={`${category.title} için teklif iste`}>
 						<div class="catalog-card-image">
 							{category.image ? (
-								<img src={category.image} alt={`${category.label} ürün fotoğrafı`} loading="lazy" decoding="async" />
+								<Photo photo={category.image} alt={category.image.alt || category.title} maxWidth={640} loading="lazy" />
 							) : (
-								<div class="catalog-image-placeholder" aria-label={`${category.label} için ürün fotoğrafı alanı`}>
+								<div class="catalog-image-placeholder" aria-label={`${category.title} için ürün fotoğrafı alanı`}>
 									<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16.5 24 8l17 8.5v20L24 45 7 36.5v-20Z"/><path d="m7.5 16.5 16.5 8 16.5-8M24 25v19M15.5 12.2 32.5 21"/></svg>
 									<span>ÜRÜN FOTOĞRAFI</span>
 								</div>
 							)}
 						</div>
 						<div class="catalog-card-copy">
-							<h2>{category.label}</h2>
-							<p>{category.description}</p>
+							<h2>{category.title}</h2>
+							<p>{category.text}</p>
 							<span class="catalog-card-action">Koleksiyonu keşfedin <span aria-hidden="true">↗</span></span>
 						</div>
 					</a>
@@ -98,14 +65,12 @@ const visibleCategories = normalizedQuery ? matchingCategories : categories;
 				</div>
 				<div class="catalog-product-grid">
 					{products.map((product) => (
-						<a href={`/urunler/${product.id}/`} class="catalog-product-card">
+						<a href={`/urunler/${product.slug}/`} class="catalog-product-card">
 							<div class="catalog-product-image">
-								{product.data.images[0] && product.data.imageStatus === 'real' ? (
-									<img src={product.data.images[0]} alt={product.data.title} loading="lazy" decoding="async" />
-								) : <span>ÜRÜN FOTOĞRAFI</span>}
+								<Photo photo={product.image} alt={product.image.alt || product.title} maxWidth={640} loading="lazy" />
 							</div>
-							<p>{product.data.category.toLocaleUpperCase('tr-TR')}</p>
-							<h3>{product.data.title}</h3>
+							<p>{productCategories[product.category].toLocaleUpperCase('tr-TR')}</p>
+							<h3>{product.title}</h3>
 							<span>Ürünü inceleyin ↗</span>
 						</a>
 					))}
